@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13111b">
+  <meta name="description" content="An interactive glass studio by Bat-Ochir. Shape a sculpture, bend the light, and save your own print.">
+  <title>Light Lab — Bat-Ochir</title>
+  <link rel="canonical" href="https://bat-portfolio.vercel.app/light-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Light Lab — Make a glass print">
+  <meta property="og:description" content="Choose a sculpture, bend the light, and save your own print.">
+  <meta property="og:image" content="https://bat-portfolio.vercel.app/assets/light-lab-preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="../assets/glass.js" defer></script>
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#sculpture">Skip to the studio</a>
+  <header class="lab-header">
+    <a class="lab-home" href="../"><strong aria-hidden="true">b.</strong><span>Bat-Ochir</span></a>
+    <nav class="glass glass-nav glass-glint" aria-label="Main navigation">
+      <a href="../#selected-work">Work</a>
+      <a href="./" aria-current="page">Light Lab</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <div class="lab-heading">
+      <div>
+        <h1>Light <em>Lab.</em></h1>
+        <p>Cast a glass sculpture in your own light.</p>
+      </div>
+      <div class="lab-actions" id="lab-actions" hidden>
+        <button class="glass glass-button glass-glint" id="copy-recipe" type="button">Copy link</button>
+        <button class="glass glass-button glass-button--bright" id="save-print" type="button">Save PNG</button>
+      </div>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <figure class="artwork" aria-labelledby="artwork-title">
+        <div class="artboard" id="sculpture" tabindex="-1" role="group" aria-labelledby="artwork-title" aria-describedby="artwork-help">
+          <img class="artwork-still" src="../assets/light-lab-preview.webp" width="1200" height="900" alt="A folded glass sculpture splitting violet and ice-blue light">
+          <canvas id="scene-webgl" hidden aria-hidden="true"></canvas>
+          <canvas id="scene-flat" hidden aria-hidden="true"></canvas>
+        </div>
+        <figcaption>
+          <span id="artwork-title">Ribbon <span aria-hidden="true">/</span> Ultraviolet</span>
+          <span id="artwork-help" hidden>Drag to rotate<span class="keyboard-help"> or use arrow keys</span></span>
+        </figcaption>
+      </figure>
+
+      <form class="lab-controls" id="lab-controls" hidden>
+        <fieldset>
+          <legend>Form</legend>
+          <div class="form-options">
+            <label><input type="radio" name="form" value="ribbon" checked><span>Ribbon</span></label>
+            <label><input type="radio" name="form" value="knot"><span>Knot</span></label>
+            <label><input type="radio" name="form" value="strata"><span>Strata</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Light</legend>
+          <div class="light-options">
+            <label class="violet"><input type="radio" name="light" value="violet" checked><span>Ultraviolet</span></label>
+            <label class="ice"><input type="radio" name="light" value="ice"><span>Glacial</span></label>
+            <label class="ember"><input type="radio" name="light" value="ember"><span>Ember</span></label>
+            <label class="lime"><input type="radio" name="light" value="lime"><span>Lime</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="lab-ranges">
+          <legend>Optics</legend>
+          <div class="range-control">
+            <label for="bend">Refraction</label><output id="bend-value" for="bend">57%</output>
+            <input type="range" id="bend" name="bend" min="0" max="100" value="57">
+          </div>
+          <div class="range-control">
+            <label for="spectrum">Spectrum</label><output id="spectrum-value" for="spectrum">62%</output>
+            <input type="range" id="spectrum" name="spectrum" min="0" max="100" value="62">
+          </div>
+          <div class="range-control">
+            <label for="yaw">Rotation</label><output id="yaw-value" for="yaw">−18°</output>
+            <input type="range" id="yaw" name="yaw" min="-180" max="180" value="-18">
+          </div>
+        </fieldset>
+        <div class="lab-tool-row">
+          <button class="glass glass-button" id="shuffle" type="button">Shuffle</button>
+          <button class="lab-reset" id="reset" type="button">Reset</button>
+        </div>
+      </form>
+    </div>
+    <p class="lab-status" id="lab-status" role="status"></p>
+    <noscript><p>JavaScript enables the studio controls and PNG export.</p></noscript>
+  </main>
+  <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
+    <form method="dialog">
+      <label id="share-title" for="share-url">Copy the link to your sculpture</label>
+      <input id="share-url" type="url" readonly>
+      <button class="glass glass-button" type="submit">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>

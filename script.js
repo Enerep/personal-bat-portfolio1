@@ -4,20 +4,26 @@
   root.classList.add('js');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const sections = [...document.querySelectorAll('[data-world]')];
-  const chapters = sections.filter(section => section.hasAttribute('data-chapter'));
+  const sections = [...document.querySelectorAll('main section[data-world]')];
+  const cover = document.getElementById('home');
+  const previews = [...cover.querySelectorAll('[data-preview]')].map(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    return {link, id: section.id, name: link.querySelector('strong').textContent, progress: Number(section.dataset.world)};
+  });
+  const stage = cover.querySelector('.sculpture-stage');
+  const surface = stage.querySelector('.sculpture-surface');
+  const dial = document.getElementById('sculpture-dial');
+  const bat = cover.querySelector('.signature-bat');
+  const parallaxArt = [...document.querySelectorAll('[data-parallax]')];
   const world = window.PortfolioWorld;
   const canvas = document.getElementById('world-canvas');
   const motionButton = document.getElementById('motion-toggle');
-  const currentChapter = document.getElementById('current-chapter');
-  const currentName = document.getElementById('current-chapter-name');
   let userPaused = false;
   let paused = reduced.matches;
   let frame = 0;
   let geometry = [];
-  let activeId = '';
-  let pointerX = 0;
-  let pointerY = 0;
+  let previewProgress = Number(cover.dataset.world);
+  let previewIndex = -1;
   try { userPaused = localStorage.getItem('bat-motion-paused-v2') === 'true'; } catch (_) { /* Optional local preference. */ }
   paused = reduced.matches || userPaused;
   if (canvas && world?.init(canvas)) document.querySelector('.world')?.classList.add('has-webgl');
@@ -32,39 +38,24 @@
     root.classList.toggle('is-scrolled', scrollY > 80);
     const range = Math.max(1, root.scrollHeight - window.innerHeight);
     root.style.setProperty('--progress', Math.min(1, Math.max(0, scrollY / range)).toFixed(5));
-    // Native scrolling remains the source of truth. Interpolate between the actual chapter positions.
+    // The cover previews the linked project, then hands the camera back to the scroll position.
     const focus = scrollY + window.innerHeight * 0.18;
-    let before = geometry[0];
-    let after = geometry[geometry.length - 1];
-    for (let index = 0; index < geometry.length - 1; index++) {
-      if (focus >= geometry[index].top && focus < geometry[index + 1].top) {
-        before = geometry[index]; after = geometry[index + 1]; break;
-      }
-    }
-    if (focus >= geometry[geometry.length - 1]?.top) before = after;
-    if (before && after) {
-      const t = Math.max(0, Math.min(1, (focus - before.top) / Math.max(1, after.top - before.top)));
-      const progress = before.progress + (after.progress - before.progress) * t;
-      if (!paused) world?.setProgress(progress);
-    }
-    let active = chapters[0];
-    for (const chapter of chapters) {
-      if (chapter.getBoundingClientRect().top < window.innerHeight * 0.53) active = chapter;
-    }
-    if (active && active.id !== activeId) {
-      activeId = active.id;
-      root.dataset.chapter = activeId;
-      currentChapter.textContent = active.dataset.chapter;
-      currentName.textContent = active.dataset.name;
-      document.querySelectorAll('[data-chapter-link]').forEach(link => {
-        const selected = link.dataset.chapterLink === activeId;
-        link.classList.toggle('active', selected);
-        if (selected) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
+    const next = geometry.findIndex(section => section.top > focus);
+    const current = geometry[next === -1 ? geometry.length - 1 : Math.max(0, next - 1)];
+    const following = geometry[next] || current;
+    if (current) {
+      root.dataset.chapter = current.element.id;
+      const onCover = current.element === cover;
+      const start = onCover ? previewProgress : current.progress;
+      const position = onCover ? scrollY : focus;
+      const end = onCover ? following.top - window.innerHeight * 0.18 : following.top;
+      const t = Math.min(1, Math.max(0, (position - current.top) / Math.max(1, end - current.top)));
+      // Keep a selected sculpture intact while its controls are still on screen.
+      const blend = onCover ? Math.max(0, (t - .64) / .36) : t;
+      if (!paused) world?.setProgress(start + (following.progress - start) * blend);
     }
     if (!paused) {
-      document.querySelectorAll('[data-parallax]').forEach(art => {
+      parallaxArt.forEach(art => {
         const bounds = art.getBoundingClientRect();
         if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
         const shift = (window.innerHeight * 0.5 - bounds.top - bounds.height * 0.5) * Number(art.dataset.parallax);
@@ -73,8 +64,65 @@
     }
   };
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  function previewProject(position) {
+    const value = Math.max(0, Math.min(previews.length - 1, position));
+    const nearest = Math.round(value);
+    const lower = Math.floor(value);
+    const upper = Math.ceil(value);
+    const project = previews[nearest];
+    previewProgress = previews[lower].progress + (previews[upper].progress - previews[lower].progress) * (value - lower);
+    if (nearest !== previewIndex) {
+      previewIndex = nearest;
+      root.dataset.preview = project.id;
+      previews.forEach(({link}, index) => link.classList.toggle('is-previewed', index === nearest));
+      dial.value = String(nearest);
+      dial.setAttribute('aria-valuetext', project.name);
+      // An explicit choice displays a still frame even when ambient motion is paused.
+      if (paused) world?.setProgress(project.progress);
+    }
+    schedule();
+  }
+  function releaseBat() {
+    if (!paused) bat.classList.add('in-flight');
+  }
+  bat.addEventListener('animationend', () => bat.classList.remove('in-flight'));
+  previews.forEach(({link}, index) => {
+    link.addEventListener('pointerenter', () => { if (fine.matches) previewProject(index); });
+    link.addEventListener('focus', () => previewProject(index));
+  });
+  dial.addEventListener('input', () => previewProject(dial.valueAsNumber));
+  dial.addEventListener('change', releaseBat);
+
+  let drag = null;
+  surface.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {id: event.pointerId, x: event.clientX, start: previewIndex, width: surface.clientWidth};
+    surface.setPointerCapture(event.pointerId);
+  });
+  surface.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const distance = (event.clientX - drag.x) / Math.max(1, drag.width * .42);
+    previewProject(drag.start + distance);
+  });
+  surface.addEventListener('pointerup', event => {
+    if (drag?.id !== event.pointerId) return;
+    if (previewIndex !== drag.start) releaseBat();
+    drag = null;
+    previewProject(previewIndex);
+  });
+  surface.addEventListener('lostpointercapture', event => {
+    if (drag?.id !== event.pointerId) return;
+    // Vertical touch scrolling cancels the drag and restores the original scene.
+    previewProject(drag.start);
+    drag = null;
+  });
+  dial.max = String(previews.length - 1);
+  previewProject(0);
+  stage.hidden = false;
+  dial.closest('label').hidden = false;
   const applyMotion = () => {
     paused = userPaused || reduced.matches;
+    if (paused) bat.classList.remove('in-flight');
     root.classList.toggle('motion-paused', paused);
     motionButton.setAttribute('aria-pressed', String(paused));
     motionButton.disabled = reduced.matches;
@@ -82,7 +130,7 @@
     motionButton.querySelector('.motion-label').textContent = reduced.matches ? 'Reduced motion' : paused ? 'Motion off' : 'Motion on';
     motionButton.querySelector('.motion-icon').textContent = paused ? '▷' : 'Ⅱ';
     world?.setPaused(paused);
-    if (paused) document.querySelectorAll('[data-parallax]').forEach(art => { art.style.removeProperty('--art-y'); art.style.removeProperty('--art-x'); });
+    if (paused) parallaxArt.forEach(art => { art.style.removeProperty('--art-y'); art.style.removeProperty('--art-x'); });
     schedule();
   };
   motionButton.addEventListener('click', () => {
@@ -93,13 +141,14 @@
   reduced.addEventListener('change', applyMotion);
   window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', measure, {passive: true});
-  if (fine.matches) window.addEventListener('pointermove', event => {
-    if (paused) return;
-    pointerX = event.clientX / window.innerWidth * 2 - 1;
-    pointerY = event.clientY / window.innerHeight * 2 - 1;
+  window.addEventListener('pointermove', event => {
+    if (paused || !fine.matches) return;
+    const pointerX = event.clientX / window.innerWidth * 2 - 1;
+    const pointerY = event.clientY / window.innerHeight * 2 - 1;
     world?.setPointer(pointerX, pointerY);
-    document.querySelectorAll('[data-parallax]').forEach(art => {
-      if (art.getBoundingClientRect().top < window.innerHeight) art.style.setProperty('--art-x', `${(pointerX * 8).toFixed(1)}px`);
+    parallaxArt.forEach(art => {
+      const bounds = art.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight) art.style.setProperty('--art-x', `${(pointerX * 8).toFixed(1)}px`);
     });
   }, {passive: true});
   if ('IntersectionObserver' in window) {
@@ -110,46 +159,34 @@
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
     root.classList.add('reveal-ready');
   }
-  // Both dialogs have real links underneath their progressive enhancements.
   const indexDialog = document.getElementById('index-dialog');
-  const contactDialog = document.getElementById('contact-dialog');
-  let dialogOpener = null;
-  function openDialog(dialog, opener) {
-    if (!dialog?.showModal) return false;
-    dialogOpener = opener;
-    dialog.showModal();
-    return true;
-  }
-  document.querySelectorAll('[data-open-index]').forEach(button => button.addEventListener('click', () => openDialog(indexDialog, button)));
-  document.querySelectorAll('[data-open-contact]').forEach(link => link.addEventListener('click', event => {
-    document.getElementById('contact-title').innerHTML = link.dataset.contactReason === 'resume' ? 'The <em>résumé.</em>' : 'Say <em>hello.</em>';
-    document.getElementById('contact-description').textContent = link.dataset.contactReason === 'resume' ? 'Drop me an email and I’ll share my experience with you.' : 'An idea, a collaboration, or a good conversation.';
-    if (openDialog(contactDialog, link)) event.preventDefault();
-  }));
-  document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.closeDialog)?.close()));
-  document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const bounds = dialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-    });
-    dialog.addEventListener('close', () => { dialogOpener?.focus({preventScroll:true}); });
-  });
-  indexDialog.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
-    const destination = document.querySelector(link.getAttribute('href'));
-    if (!destination) return;
+  document.querySelector('[data-open-index]').addEventListener('click', event => {
+    if (!indexDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    dialogOpener = null;
-    indexDialog.close();
-    destination.setAttribute('tabindex', '-1');
-    destination.focus({preventScroll:true});
-    destination.scrollIntoView({behavior:paused ? 'instant' : 'smooth', block:'start'});
-    history.replaceState(null, '', link.getAttribute('href'));
-  }));
-  document.getElementById('copy-email').addEventListener('click', async () => {
-    const status = document.getElementById('copy-status');
-    try { await navigator.clipboard.writeText('batcontact.help@gmail.com'); status.textContent = 'Email copied. See you in the inbox.'; }
-    catch (_) { status.textContent = 'Copy this address: batcontact.help@gmail.com'; }
+    indexDialog.showModal();
+  });
+  indexDialog.querySelector('[data-close-dialog]').addEventListener('click', () => indexDialog.close());
+  indexDialog.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      indexDialog.close();
+    } else if (event.target === indexDialog) {
+      const bounds = indexDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) indexDialog.close();
+    }
+  });
+  const email = document.getElementById('email-address');
+  const copyEmail = document.getElementById('copy-email');
+  const copyStatus = document.getElementById('copy-status');
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      copyStatus.textContent = 'Email copied.';
+    } catch {
+      const selection = window.getSelection();
+      selection?.selectAllChildren(email);
+      copyStatus.textContent = 'Select and copy the address above.';
+    }
   });
   const geneCopy = {
     APOE: 'Follow a gene to its protein, related findings, and original studies.',
@@ -185,6 +222,12 @@
   });
   applyMotion();
   measure();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    sections.forEach(section => observer.observe(section));
+  } else {
+    document.querySelector('.record-disclosure').addEventListener('toggle', measure);
+  }
   document.fonts?.ready.then(measure);
   window.addEventListener('load', measure, {once:true});
 })();

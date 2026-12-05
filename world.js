@@ -54,26 +54,43 @@
       return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
     }
 
+    float ovalLink(vec3 p) {
+      float oval = (length(p.xy / vec2(1.06, 0.65)) - 1.0) * 0.65;
+      return length(vec2(oval, p.z)) - 0.125;
+    }
+
+    // Reveal disconnected forms through a moving cut, preserving each silhouette.
+    float revealForm(float previous, float next, float amount, float height) {
+      if (amount >= 0.999) return next;
+      float cut = mix(-2.15, 2.15, amount) - height;
+      return min(max(previous, cut), max(next, -cut));
+    }
+
     float capsule(vec3 p, vec3 a, vec3 b, float r) {
       vec3 pa = p - a, ba = b - a;
       float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
       return length(pa - ba * h) - r;
     }
 
-    // Five chapters share the same space, so the camera never has to cut.
+    // The cover and TrialTrace share the folded metal sculpture.
+    float traceWeight() {
+      return 1.0 - smoothstep(0.045, 0.16, u_progress);
+    }
+
     vec4 weights() {
-      float w = smoothstep(0.28, 0.43, u_progress) * (1.0 - smoothstep(0.48, 0.58, u_progress));
+      float w = smoothstep(0.27, 0.38, u_progress) * (1.0 - smoothstep(0.48, 0.58, u_progress));
       float g = smoothstep(0.48, 0.61, u_progress) * (1.0 - smoothstep(0.67, 0.77, u_progress));
       float p = smoothstep(0.67, 0.79, u_progress) * (1.0 - smoothstep(0.89, 0.98, u_progress));
-      float r = smoothstep(0.08, 0.18, u_progress) * (1.0 - smoothstep(0.27, 0.39, u_progress));
+      float r = smoothstep(0.08, 0.18, u_progress) * (1.0 - smoothstep(0.26, 0.37, u_progress));
       return vec4(r, w, g, p);
     }
 
     vec3 accent() {
       vec4 w = weights();
       vec3 color = vec3(1.0, 0.38, 0.13);
+      color = mix(color, vec3(0.62, 0.49, 1.0), traceWeight());
       color = mix(color, vec3(0.73, 0.88, 0.36), w.x * 0.92);
-      color = mix(color, vec3(0.88, 0.68, 0.41), w.y * 0.7);
+      color = mix(color, vec3(1.0, 0.58, 0.32), w.y);
       color = mix(color, vec3(0.56, 0.44, 0.97), w.z * 0.72);
       color = mix(color, vec3(0.94, 0.56, 0.25), w.w * 0.7);
       return color;
@@ -85,17 +102,47 @@
       q.xz = rotate2(-0.31 + u_progress * 0.38) * q.xz;
       q.yz = rotate2(0.16 + 0.06 * sin(u_progress * PI * 2.0)) * q.yz;
       float a = atan(q.y, q.x);
-      float organic = sin(a * 3.0 + 0.4) * w.x * 0.12;
-      float radius = 1.48 + organic;
-      float ring = length(vec2(length(q.xy) - radius, q.z)) - (0.235 + organic * 0.2);
+      float radius = 1.48;
+      float ring = length(vec2(length(q.xy) - radius, q.z)) - 0.235;
       // A second, very fine inner lip catches light along the opening.
       float inner = length(vec2(length(q.xy) - radius + 0.025, q.z + 0.055)) - 0.185;
       ring = min(ring, inner);
 
-      vec3 slabPoint = q;
-      slabPoint.xz = rotate2(0.15) * slabPoint.xz;
-      float monolith = box(slabPoint, vec3(0.72, 1.65, 0.18)) - 0.06;
-      float d = mix(ring, monolith, w.y);
+      // Twist a stack of rounded metal fins around the opening.
+      float trace = traceWeight();
+      if (trace > 0.001) {
+        vec2 crossSection = vec2(length(q.xy) - 1.36 - 0.12 * sin(3.0 * a), q.z - 0.20 * sin(2.0 * a));
+        crossSection = rotate2(a + 0.5 * sin(2.0 * a)) * crossSection;
+        float fin = clamp(floor(crossSection.y / 0.085 + 0.5), -4.0, 4.0) * 0.085;
+        float width = 0.23 - 0.85 * fin * fin;
+        float foldedRing = length(vec2(max(abs(crossSection.x) - width, 0.0), crossSection.y - fin)) - 0.026;
+        ring = revealForm(ring, foldedRing, trace, q.y);
+      }
+
+      float d = ring;
+      // RoamRep's two links cross on different planes.
+      if (w.x > 0.001) {
+        vec3 links = q;
+        links.xy = rotate2(0.59) * links.xy;
+        vec3 first = links + vec3(0.59, 0.0, 0.0);
+        vec3 second = links - vec3(0.59, 0.0, 0.05);
+        first.yz = rotate2(-0.33) * first.yz;
+        second.yz = rotate2(0.95) * second.yz;
+        d = revealForm(d, min(ovalLink(first), ovalLink(second)), w.x, q.y);
+      }
+      // A geological section cut into seven floating contour plates.
+      if (w.y > 0.001) {
+        vec3 stack = q * 1.10;
+        stack.xy = rotate2(-0.13) * stack.xy;
+        stack.yz = rotate2(0.44) * stack.yz;
+        float layer = clamp(floor(stack.y / 0.36 + 0.5), -3.0, 3.0);
+        vec2 plan = stack.xz - vec2(0.11 * layer, 0.06 * layer);
+        float angle = atan(plan.y, plan.x);
+        float edge = 1.06 - layer * 0.135 + 0.13 * sin(3.0 * angle + layer * 0.23) + 0.055 * cos(5.0 * angle);
+        vec2 plate = vec2(length(plan * vec2(0.96, 1.12)) - edge, abs(stack.y - layer * 0.36) - 0.068);
+        float strata = min(max(plate.x, plate.y), 0.0) + length(max(plate, 0.0)) - 0.028;
+        d = revealForm(d, strata / 1.10, w.y, q.y);
+      }
       float material = 1.0;
 
       // The orbit opens into a small evidence constellation.
@@ -142,14 +189,17 @@
       vec4 w = weights();
       vec3 top = vec3(0.022, 0.033, 0.045);
       vec3 horizon = vec3(0.55, 0.285, 0.14);
-      horizon = mix(horizon, vec3(0.35, 0.39, 0.23), w.x * 0.75);
+      horizon = mix(horizon, vec3(0.235, 0.18, 0.36), traceWeight());
+      horizon = mix(horizon, vec3(0.26, 0.37, 0.17), w.x);
+      horizon = mix(horizon, vec3(0.52, 0.275, 0.20), w.y);
       horizon = mix(horizon, vec3(0.22, 0.16, 0.30), w.z);
       float h = pow(clamp(1.0 - max(rd.y, 0.0), 0.0, 1.0), 4.2);
       vec3 color = mix(top, horizon, h);
       vec3 sunDirection = normalize(vec3(-0.3, 0.16, -1.0));
       float sunDot = max(dot(rd, sunDirection), 0.0);
       color += accent() * pow(sunDot, 18.0) * 0.27;
-      color += vec3(1.0, 0.72, 0.41) * pow(sunDot, 640.0) * 0.52;
+      vec3 sunlight = mix(vec3(1.0, 0.72, 0.41), vec3(0.78, 0.77, 1.0), traceWeight());
+      color += sunlight * pow(sunDot, 640.0) * 0.52;
       color += accent() * exp(-abs(rd.y - 0.015) * 35.0) * 0.075;
       // Fine, broad clouds carry the warm horizon into the dark upper field.
       float cloud = fbm(rd.xz * 3.4 / max(rd.y + 0.5, 0.15) + vec2(u_time * 0.003, 0.0));
@@ -198,7 +248,22 @@
       // The inner edge holds the warm light while the outer surface stays silver.
       vec3 local = p - vec3(1.7, 1.88, -0.4);
       float inward = max(dot(n.xy, -normalize(local.xy)), 0.0);
-      color += accent() * pow(inward, 7.0) * (0.92 + weights().x * 0.3);
+      vec4 w = weights();
+      color += accent() * pow(inward, 7.0) * (0.92 + w.x * 0.3);
+      color += accent() * (0.09 + 0.19 * diff) * (w.x + w.y);
+      if (w.y > 0.001 && material < 1.5) {
+        float relief = length(local.xz * vec2(1.0, 1.15)) + 0.12 * sin(3.0 * atan(local.z, local.x) + local.y);
+        float contour = 1.0 - smoothstep(0.02, 0.095, abs(fract(relief * 5.0) - 0.5));
+        color += vec3(0.22, 0.13, 0.065) * contour * smoothstep(0.4, 0.75, n.y) * w.y;
+      }
+      float glass = traceWeight();
+      if (glass > 0.001 && material < 1.5) {
+        vec3 bent = refract(rd, n, 0.74);
+        vec3 dispersion = n * 0.08;
+        vec3 transmission = vec3(sky(bent + dispersion).r, sky(bent).g, sky(bent - dispersion).b);
+        color = mix(color, color * 0.76 + transmission * 0.65, glass * (1.0 - fresnel));
+        color += vec3(0.50, 0.42, 1.0) * fresnel * silverBand * glass * 0.24;
+      }
       if (material > 1.5) color = mix(color, accent() * (0.16 + diff * 0.75) + reflected * 0.3, 0.7);
       float ao = clamp(sculpture(p + n * 0.12).x / 0.12, 0.35, 1.0);
       return color * ao;
@@ -263,8 +328,8 @@
       float progress = u_progress;
       vec3 ro = vec3(-0.1 + u_pointer.x * 0.13 + sin(progress * PI) * 0.45,
                      1.62 + u_pointer.y * 0.07 + sin(progress * PI * 2.0) * 0.18,
-                     7.8 - progress * 2.8 + mobile * (9.5 - progress * 1.6));
-      vec3 target = vec3(mix(0.2, 0.65, mobile), 1.47, -0.4);
+                     7.8 - progress * 2.8 + mobile * (11.25 - progress * 1.6));
+      vec3 target = vec3(mix(0.2, 1.40, mobile), 1.47 + mobile * 1.10, -0.4);
       vec3 forward = normalize(target - ro);
       vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
       vec3 up = cross(right, forward);
