@@ -1,4 +1,53 @@
 /* Honors, learning, and additional experiments. */
+.honors-preview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .25rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: .65rem;
+  border-bottom: 1px solid #e3caa63d;
+  background: linear-gradient(110deg, #33263f, #26202d 63%, #24202b);
+}
+.honors-preview-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .7rem;
+  min-height: 44px;
+  color: #f9e6bd;
+  text-decoration: underline;
+  text-decoration-color: #f9e6bd77;
+  text-underline-offset: .25em;
+  font-size: clamp(1rem, 1.55vw, 1.35rem);
+  letter-spacing: -.03em;
+}
+.honors-preview-link:hover { text-decoration-color: currentColor; }
+.honors-prism {
+  width: .66rem;
+  height: .66rem;
+  flex: none;
+  border: 1px solid #f0dcb49e;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: linear-gradient(130deg, #f8e4b7, #e2b8f2 55%, #9d86c7);
+  box-shadow: 0 0 14px #e7c5f44a;
+}
+.honors-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .35rem clamp(1rem, 2.6vw, 2.5rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: #efe4f5;
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.honors-preview-list li + li {
+  padding-inline-start: clamp(1rem, 2.6vw, 2.5rem);
+  border-inline-start: 1px solid #eddeb24d;
+}
 .highlights {
   padding-block: 100px 95px;
   border-block: 1px solid #d7e5c51c;
@@ -33,6 +82,10 @@ html[data-chapter='highlights'] .world-shade:after { opacity: .18; }
   .highlights .learning-arrow { width: 36px; height: 36px; font-size: 20px; }
 }
 @media (max-width: 700px) {
+  .honors-preview { grid-template-columns: 1fr; gap: .25rem; padding-block: .65rem 1rem; }
+  .honors-preview-list { justify-content: flex-start; gap: .38rem .9rem; }
+  .honors-preview-list li + li { padding-inline-start: 0; border-inline-start: 0; }
+  .honors-preview-list li + li::before { content: '·'; margin-inline-end: .45rem; color: #e7c6f3; }
   .highlights { padding-block: 78px 75px; }
   .highlights-heading { display: block; }
   .highlights h2 { font-size: clamp(44px, 10vw, 66px); }

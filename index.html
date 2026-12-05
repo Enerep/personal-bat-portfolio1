@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/achievements.css">
-  <link rel="stylesheet" href="assets/wayfinding.css">
+  <link rel="stylesheet" href="assets/wayfinding.css?v=honors">
   <link rel="stylesheet" href="assets/recognition.css">
   <link rel="stylesheet" href="assets/domain-worlds.css">
   <link rel="stylesheet" href="assets/glass.css">
@@ -87,6 +87,15 @@
       </nav>
     </section>
 
+    <aside class="honors-preview section" aria-label="Featured honors">
+      <a class="honors-preview-link" href="#highlights"><span class="honors-prism" aria-hidden="true"></span>Honors &amp; learning</a>
+      <ul class="honors-preview-list">
+        <li>Summa cum laude</li>
+        <li>40+ certifications</li>
+        <li>2nd place, university app contest</li>
+      </ul>
+    </aside>
+
     <section class="trial-feature section" id="trialtrace" data-world="0.025" tabindex="-1" aria-labelledby="trial-title">
       <div class="trial-copy reveal">
         <p class="project-kicker">Latest project <span>/</span> Open-source research</p>
@@ -126,6 +135,23 @@
       <div class="roam-art project-art reveal" data-parallax="0.06">
         <img src="assets/roamrep-exchange.svg" width="800" height="700" alt="A lime ribbon loops through floating sculptural forms" loading="lazy">
       </div>
+    </section>
+
+    <section class="highlights section" id="highlights" data-world="0.29" aria-labelledby="highlights-title" tabindex="-1">
+      <div class="highlights-heading reveal">
+        <h2 id="highlights-title">Honors <em>&amp; learning.</em></h2>
+      </div>
+      <div class="achievements">
+        <article class="achievement reveal"><span class="achievement-label">THE FOUNDATION<span class="award-spark" aria-hidden="true">✦</span></span><h3>Summa<br><em>cum laude.</em></h3><p>Graduated with highest honors.</p></article>
+        <article class="achievement achievement--learning reveal"><span class="achievement-label">STILL LEARNING<span class="award-spark" aria-hidden="true">✦</span></span><h3>40+<br> <em>certifications.</em></h3><p>A few rabbit holes. A lot of follow-through.</p><a href="https://enerep.github.io/BatCertificate/" target="_blank" rel="noopener noreferrer">Browse the certificates ↗</a></article>
+        <article class="achievement reveal"><span class="achievement-label">THE APP CONTEST<span class="award-spark" aria-hidden="true">✦</span></span><h3>2nd<br><em>place.</em></h3><p>DiceDecide · UNM / CNM<br>University app contest · 2023</p><a href="https://appcontest.unm.edu/spring-2023-contest/fall-2023-contest-winners.html" target="_blank" rel="noopener noreferrer">View the award ↗</a><a href="https://github.com/Enerep/App-Contest" target="_blank" rel="noopener noreferrer">Explore DiceDecide ↗</a></article>
+        <article class="achievement reveal"><span class="achievement-label">THE HACKATHON<span class="award-spark" aria-hidden="true">✦</span></span><h3>Top<br><em>8.</em></h3><p>.Human · University hackathon<br>From idea to a live demo.</p><a href="https://dothuman.netlify.app" target="_blank" rel="noopener noreferrer">Explore .Human ↗</a></article>
+      </div>
+      <nav class="learning-links" aria-label="Ideas and experiments">
+        <p class="eyebrow reveal">Writing &amp; experiments</p>
+        <a class="learning-link reveal" href="https://ai-acceleration-cyan.vercel.app" target="_blank" rel="noopener noreferrer"><span class="learning-index">01</span><span class="learning-body"><span class="learning-title">A case for<br><em>AI acceleration.</em></span><span class="learning-description">How I think about what comes next.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
+        <a class="learning-link reveal" href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer"><span class="learning-index">02</span><span class="learning-body"><span class="learning-title">The rest of<br><em>the experiments.</em></span><span class="learning-description">The useful, the unusual, and the work in progress.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
+      </nav>
     </section>
 
     <section class="project section worldlayer-section" id="worldlayer" tabindex="-1" data-world="0.38" aria-labelledby="worldlayer-title">
@@ -206,23 +232,6 @@
       <div class="proof-art project-art reveal"><div class="proof-orbit" aria-hidden="true"></div><div class="terminal"><div class="terminal-top"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PROOFPATCH / EXAMPLE RUN</span><span aria-hidden="true">↗</span></div><div class="terminal-body"><p class="terminal-command"><span>~</span> proofpatch verify</p><div class="check-line" data-check="0"><span class="check-symbol">○</span><span>Project checks</span><span class="check-result">READY</span></div><div class="check-line" data-check="1"><span class="check-symbol">○</span><span>Browser scenarios</span><span class="check-result">READY</span></div><div class="check-line" data-check="2"><span class="check-symbol">○</span><span>Evidence report</span><span class="check-result">READY</span></div><div class="terminal-status" id="proof-status" role="status">A little less guesswork.</div><button class="terminal-run" type="button" id="run-proof">Play example <span aria-hidden="true">↗</span></button></div><div class="terminal-bottom">ILLUSTRATIVE DEMO · NO CHECKS RUN IN THIS PAGE</div></div></div>
     </section>
 
-    <section class="highlights section" id="highlights" data-world="0.82" aria-labelledby="highlights-title" tabindex="-1">
-      <div class="highlights-heading reveal">
-        <h2 id="highlights-title">Honors <em>&amp; learning.</em></h2>
-      </div>
-      <div class="achievements">
-        <article class="achievement reveal"><span class="achievement-label">THE FOUNDATION<span class="award-spark" aria-hidden="true">✦</span></span><h3>Summa<br><em>cum laude.</em></h3><p>Graduated with highest honors.</p></article>
-        <article class="achievement achievement--learning reveal"><span class="achievement-label">STILL LEARNING<span class="award-spark" aria-hidden="true">✦</span></span><h3>40+<br> <em>certifications.</em></h3><p>A few rabbit holes. A lot of follow-through.</p><a href="https://enerep.github.io/BatCertificate/" target="_blank" rel="noopener noreferrer">Browse the certificates ↗</a></article>
-        <article class="achievement reveal"><span class="achievement-label">THE APP CONTEST<span class="award-spark" aria-hidden="true">✦</span></span><h3>2nd<br><em>place.</em></h3><p>DiceDecide · UNM / CNM<br>University app contest · 2023</p><a href="https://appcontest.unm.edu/spring-2023-contest/fall-2023-contest-winners.html" target="_blank" rel="noopener noreferrer">View the award ↗</a><a href="https://github.com/Enerep/App-Contest" target="_blank" rel="noopener noreferrer">Explore DiceDecide ↗</a></article>
-        <article class="achievement reveal"><span class="achievement-label">THE HACKATHON<span class="award-spark" aria-hidden="true">✦</span></span><h3>Top<br><em>8.</em></h3><p>.Human · University hackathon<br>From idea to a live demo.</p><a href="https://dothuman.netlify.app" target="_blank" rel="noopener noreferrer">Explore .Human ↗</a></article>
-      </div>
-      <nav class="learning-links" aria-label="Ideas and experiments">
-        <p class="eyebrow reveal">Writing &amp; experiments</p>
-        <a class="learning-link reveal" href="https://ai-acceleration-cyan.vercel.app" target="_blank" rel="noopener noreferrer"><span class="learning-index">01</span><span class="learning-body"><span class="learning-title">A case for<br><em>AI acceleration.</em></span><span class="learning-description">How I think about what comes next.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
-        <a class="learning-link reveal" href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer"><span class="learning-index">02</span><span class="learning-body"><span class="learning-title">The rest of<br><em>the experiments.</em></span><span class="learning-description">The useful, the unusual, and the work in progress.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
-      </nav>
-    </section>
-
     <section class="pursuits section" id="pursuits" tabindex="-1" data-world="0.86" aria-labelledby="pursuits-title">
       <div class="pursuits-heading reveal"><p class="eyebrow">Other pursuits</p><h2 id="pursuits-title">Markets <em>&amp; marketing.</em></h2></div>
       <div class="pursuit-list">
@@ -257,11 +266,11 @@
     <nav class="index-list" aria-label="Portfolio sections">
       <a href="#trialtrace">TrialTrace <em>Clinical research</em></a>
       <a href="#roamrep">RoamRep <em>Restaurant discovery</em></a>
+      <a href="#highlights">Honors &amp; learning</a>
       <a href="#worldlayer">WorldLayer &amp; IntellectGrid <em>Interactive worlds</em></a>
       <a href="light-lab/">Light Lab <em>Make a glass sculpture</em></a>
       <a href="#discovery">Discovery Galaxy <em>Research explorer</em></a>
       <a href="#proofpatch">ProofPatch <em>Developer tool</em></a>
-      <a href="#highlights">Honors &amp; learning</a>
       <a href="#pursuits">Markets &amp; marketing</a>
       <a href="#about">About Bat</a>
       <a href="#contact">Contact</a>
