@@ -51,6 +51,12 @@
 .cover h1 em { display: block; font-size: 1.14em; letter-spacing: -.071em; }
 .cover h1 em span { color: var(--plum); }
 .cover-note { max-width: 24em; color: var(--ink-muted); font-size: clamp(1.05rem, 1.55vw, 1.36rem); line-height: 1.48; }
+.cover-note a {
+  color: var(--plum);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
 .cover-work {
   display: inline-flex;
   align-items: center;
