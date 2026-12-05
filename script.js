@@ -6,14 +6,6 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const sections = [...document.querySelectorAll('main section[data-world]')];
   const cover = document.getElementById('home');
-  const previews = [...cover.querySelectorAll('[data-preview]')].map(link => {
-    const section = document.getElementById(link.hash.slice(1));
-    return {link, id: section.id, name: link.querySelector('strong').textContent, progress: Number(section.dataset.world)};
-  });
-  const stage = cover.querySelector('.sculpture-stage');
-  const surface = stage.querySelector('.sculpture-surface');
-  const dial = document.getElementById('sculpture-dial');
-  const bat = cover.querySelector('.signature-bat');
   const parallaxArt = [...document.querySelectorAll('[data-parallax]')];
   const world = window.PortfolioWorld;
   const canvas = document.getElementById('world-canvas');
@@ -22,11 +14,9 @@
   let paused = reduced.matches;
   let frame = 0;
   let geometry = [];
-  let previewProgress = Number(cover.dataset.world);
-  let previewIndex = -1;
+  let landscapeVisible = false;
+  let landscapeAttempted = false;
   try { userPaused = localStorage.getItem('bat-motion-paused-v2') === 'true'; } catch (_) { /* Optional local preference. */ }
-  paused = reduced.matches || userPaused;
-  if (canvas && world?.init(canvas)) document.querySelector('.world')?.classList.add('has-webgl');
 
   const measure = () => {
     geometry = sections.map(section => ({element: section, top: section.getBoundingClientRect().top + window.scrollY, progress: Number(section.dataset.world)}));
@@ -38,21 +28,28 @@
     root.classList.toggle('is-scrolled', scrollY > 80);
     const range = Math.max(1, root.scrollHeight - window.innerHeight);
     root.style.setProperty('--progress', Math.min(1, Math.max(0, scrollY / range)).toFixed(5));
-    // The cover previews the linked project, then hands the camera back to the scroll position.
-    const focus = scrollY + window.innerHeight * 0.18;
+    const nearProjects = scrollY + window.innerHeight * .28 >= cover.offsetHeight;
+    const landscapeEntering = nearProjects && !landscapeVisible;
+    if (nearProjects !== landscapeVisible) {
+      landscapeVisible = nearProjects;
+      if (landscapeEntering && !landscapeAttempted) {
+        landscapeAttempted = true;
+        world?.init(canvas);
+      }
+      world?.setPaused(paused || !landscapeVisible);
+    }
+    root.classList.toggle('beyond-cover', scrollY >= cover.offsetHeight - 48);
+
+    const focus = scrollY + window.innerHeight * .18;
     const next = geometry.findIndex(section => section.top > focus);
     const current = geometry[next === -1 ? geometry.length - 1 : Math.max(0, next - 1)];
     const following = geometry[next] || current;
     if (current) {
       root.dataset.chapter = current.element.id;
-      const onCover = current.element === cover;
-      const start = onCover ? previewProgress : current.progress;
-      const position = onCover ? scrollY : focus;
-      const end = onCover ? following.top - window.innerHeight * 0.18 : following.top;
-      const t = Math.min(1, Math.max(0, (position - current.top) / Math.max(1, end - current.top)));
-      // Keep a selected sculpture intact while its controls are still on screen.
-      const blend = onCover ? Math.max(0, (t - .64) / .36) : t;
-      if (!paused) world?.setProgress(start + (following.progress - start) * blend);
+      if (landscapeVisible && (!paused || landscapeEntering)) {
+        const blend = Math.min(1, Math.max(0, (focus - current.top) / Math.max(1, following.top - current.top)));
+        world?.setProgress(current.progress + (following.progress - current.progress) * blend);
+      }
     }
     if (!paused) {
       parallaxArt.forEach(art => {
@@ -64,72 +61,16 @@
     }
   };
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-  function previewProject(position) {
-    const value = Math.max(0, Math.min(previews.length - 1, position));
-    const nearest = Math.round(value);
-    const lower = Math.floor(value);
-    const upper = Math.ceil(value);
-    const project = previews[nearest];
-    previewProgress = previews[lower].progress + (previews[upper].progress - previews[lower].progress) * (value - lower);
-    if (nearest !== previewIndex) {
-      previewIndex = nearest;
-      root.dataset.preview = project.id;
-      previews.forEach(({link}, index) => link.classList.toggle('is-previewed', index === nearest));
-      dial.value = String(nearest);
-      dial.setAttribute('aria-valuetext', project.name);
-      // An explicit choice displays a still frame even when ambient motion is paused.
-      if (paused) world?.setProgress(project.progress);
-    }
-    schedule();
-  }
-  function releaseBat() {
-    if (!paused) bat.classList.add('in-flight');
-  }
-  bat.addEventListener('animationend', () => bat.classList.remove('in-flight'));
-  previews.forEach(({link}, index) => {
-    link.addEventListener('pointerenter', () => { if (fine.matches) previewProject(index); });
-    link.addEventListener('focus', () => previewProject(index));
-  });
-  dial.addEventListener('input', () => previewProject(dial.valueAsNumber));
-  dial.addEventListener('change', releaseBat);
-
-  let drag = null;
-  surface.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = {id: event.pointerId, x: event.clientX, start: previewIndex, width: surface.clientWidth};
-    surface.setPointerCapture(event.pointerId);
-  });
-  surface.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    const distance = (event.clientX - drag.x) / Math.max(1, drag.width * .42);
-    previewProject(drag.start + distance);
-  });
-  surface.addEventListener('pointerup', event => {
-    if (drag?.id !== event.pointerId) return;
-    if (previewIndex !== drag.start) releaseBat();
-    drag = null;
-    previewProject(previewIndex);
-  });
-  surface.addEventListener('lostpointercapture', event => {
-    if (drag?.id !== event.pointerId) return;
-    // Vertical touch scrolling cancels the drag and restores the original scene.
-    previewProject(drag.start);
-    drag = null;
-  });
-  dial.max = String(previews.length - 1);
-  previewProject(0);
-  stage.hidden = false;
-  dial.closest('label').hidden = false;
   const applyMotion = () => {
     paused = userPaused || reduced.matches;
-    if (paused) bat.classList.remove('in-flight');
     root.classList.toggle('motion-paused', paused);
     motionButton.setAttribute('aria-pressed', String(paused));
     motionButton.disabled = reduced.matches;
     motionButton.setAttribute('aria-label', reduced.matches ? 'Reduced motion follows your device setting' : paused ? 'Resume animation' : 'Pause animation');
     motionButton.querySelector('.motion-label').textContent = reduced.matches ? 'Reduced motion' : paused ? 'Motion off' : 'Motion on';
     motionButton.querySelector('.motion-icon').textContent = paused ? '▷' : 'Ⅱ';
-    world?.setPaused(paused);
+    world?.setPaused(paused || !landscapeVisible);
+    document.dispatchEvent(new Event('portfolio-motionchange'));
     if (paused) parallaxArt.forEach(art => { art.style.removeProperty('--art-y'); art.style.removeProperty('--art-x'); });
     schedule();
   };
@@ -145,7 +86,7 @@
     if (paused || !fine.matches) return;
     const pointerX = event.clientX / window.innerWidth * 2 - 1;
     const pointerY = event.clientY / window.innerHeight * 2 - 1;
-    world?.setPointer(pointerX, pointerY);
+    if (landscapeVisible) world?.setPointer(pointerX, pointerY);
     parallaxArt.forEach(art => {
       const bounds = art.getBoundingClientRect();
       if (bounds.bottom > 0 && bounds.top < window.innerHeight) art.style.setProperty('--art-x', `${(pointerX * 8).toFixed(1)}px`);

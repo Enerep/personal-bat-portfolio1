@@ -18,6 +18,9 @@ const fragmentSource = `
   uniform vec2 u_orientation;
   uniform float u_form;
   uniform vec2 u_optics;
+  #ifdef BATBRANCH_MARK
+  uniform vec3 u_mark; // Separation, light sweep, and a focused piece (1–3).
+  #endif
 
   mat2 rotation(float angle) {
     float c = cos(angle), s = sin(angle);
@@ -50,6 +53,63 @@ const fragmentSource = `
     return (length(max(edge, 0.0)) + min(max(edge.x, edge.y), 0.0) - .055) * .82;
   }
 
+  #ifdef BATBRANCH_MARK
+  float roundedBox(vec3 p, vec3 size, float radius) {
+    vec3 q = abs(p) - size;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - radius;
+  }
+
+  vec3 markPieces(vec3 p) {
+    float split = u_mark.x;
+    float lift = 4.0 * split * (1.0 - split);
+    vec3 stem = p - mix(vec3(-.74, .09, 0.0), vec3(-1.22, .12, .02), split);
+    stem.y -= lift * .14;
+    stem.xy = rotation(-.24 * split - .11 * lift) * stem.xy;
+    stem.xz = rotation(.33 * split) * stem.xz;
+    float spine = roundedBox(stem, vec3(.123, .87 - .23 * split, .114), .123);
+
+    vec3 bowl = p - mix(vec3(-.15, -.16, 0.0), vec3(0.0, .08, -.05), split);
+    bowl.y += lift * .10;
+    bowl.xz = rotation(-.40 * split) * bowl.xz;
+    bowl.yz = rotation(.23 * split) * bowl.yz;
+    float angle = atan(bowl.y, bowl.x);
+    float radius = .533 - .067 * split + .014 * cos(3.0 * angle + .3);
+    vec2 edge = vec2(length(bowl.xy) - radius, bowl.z - .026 * sin(2.0 * angle));
+    edge = abs(edge) - vec2(.127, .114);
+    float loop = length(max(edge, 0.0)) + min(max(edge.x, edge.y), 0.0) - .101;
+
+    vec3 dotPiece = p - mix(vec3(.90, -.65, .07), vec3(1.19, -.03, .05), split);
+    dotPiece.yz -= lift * vec2(.29, .14);
+    dotPiece.xy = rotation(.29 + split * .43 + lift * .22) * dotPiece.xy;
+    dotPiece.xz = rotation(.22 + split * .39) * dotPiece.xz;
+    float bead = roundedBox(dotPiece, vec3(.102 + .12 * split, .095 + .11 * split, .066 + .07 * split), .143);
+    return vec3(spine, loop, bead);
+  }
+
+  vec3 markSpace(vec3 p) {
+    p.xz = rotation(u_orientation.x) * p.xz;
+    p.yz = rotation(u_orientation.y) * p.yz;
+    return p;
+  }
+
+  float sculpture(vec3 p) {
+    vec3 pieces = markPieces(markSpace(p));
+    float join = .092 * (1.0 - u_mark.x) + .001;
+    float seam = max(join - abs(pieces.x - pieces.y), 0.0) / join;
+    return min(min(pieces.x, pieces.y) - seam * seam * join * .25, pieces.z) * .83;
+  }
+
+  vec3 markLight(vec3 p, vec3 n) {
+    vec3 pieces = markPieces(markSpace(p));
+    float id = pieces.x < pieces.y && pieces.x < pieces.z ? 1.0 : pieces.y < pieces.z ? 2.0 : 3.0;
+    vec3 tint = id < 1.5 ? vec3(.67, .48, 1.0) : id < 2.5 ? vec3(.72, 1.0, .33) : vec3(1.0, .48, .24);
+    vec3 reflected = tint * (.15 + .30 * max(n.y, 0.0));
+    float focus = 1.0 - min(1.0, abs(u_mark.z - id));
+    float beamDistance = (p.x - p.y * .35 - u_mark.y) * 3.8;
+    float beam = exp(-beamDistance * beamDistance);
+    return reflected * u_mark.x * (1.0 + focus * 1.9) + beam * vec3(.35, .31, .52) * (.3 + .7 * max(n.z, 0.0));
+  }
+  #else
   float sculpture(vec3 p) {
     p.xz = rotation(u_orientation.x) * p.xz;
     p.yz = rotation(u_orientation.y) * p.yz;
@@ -57,10 +117,15 @@ const fragmentSource = `
     if (u_form < 1.5) return knot(p);
     return strata(p);
   }
+  #endif
 
   float intersectSculpture(vec3 origin, vec3 ray, float limit, int quality) {
     float b = dot(origin, ray);
+    #ifdef BATBRANCH_MARK
+    float c = dot(origin, origin) - 4.7;
+    #else
     float c = dot(origin, origin) - 3.5;
+    #endif
     float discriminant = b * b - c;
     if (discriminant < 0.0) return -1.0;
     float radius = sqrt(discriminant);
@@ -136,13 +201,23 @@ const fragmentSource = `
     vec2 sweep = rotation(.27) * (uv + vec2(.13, -.13));
     float wash = exp(-dot(sweep * vec2(1.25, 2.9), sweep * vec2(1.25, 2.9)));
     float flare = exp(-length((uv - vec2(.38, -.17)) * vec2(1.7, 3.4)) * 1.4);
+    #ifdef BATBRANCH_MARK
+    float field = exp(-dot(uv * vec2(1.42, 1.85), uv * vec2(1.42, 1.85)) * 1.9);
+    return vec3(.009, .007, .015) + vec3(.063, .035, .093) * field + u_primary * wash * .07 + u_secondary * flare * .09;
+    #else
     return vec3(.012, .010, .022) + u_primary * wash * .27 + u_secondary * flare * .23;
+    #endif
   }
 
   void main() {
     vec2 uv = (v_uv - .5) * vec2(u_resolution.x / u_resolution.y, 1.0);
+    #ifdef BATBRANCH_MARK
+    vec3 origin = vec3(0.0, .42, 5.40);
+    vec3 forward = normalize(vec3(0.0, -.54, -5.40));
+    #else
     vec3 origin = vec3(0.0, .43, 6.50);
     vec3 forward = normalize(vec3(0.0, -.63, -6.50));
+    #endif
     vec3 right = vec3(1.0, 0.0, 0.0);
     vec3 up = cross(right, forward);
     vec3 ray = normalize(forward * 1.67 + uv.x * right + uv.y * up);
@@ -157,7 +232,11 @@ const fragmentSource = `
       float ripple = .5 + .5 * sin(length(position * vec2(1.1, 1.8)) * 12.0 + u_orientation.x * 2.8);
       float caustic = pow(ripple, 8.0) * falloff * (.07 + u_optics.x * .21);
       color += mix(u_primary, u_secondary, ripple * u_optics.y) * (falloff * .085 + caustic);
+      #ifdef BATBRANCH_MARK
+      float reflectedDistance = intersectSculpture(floorPoint, reflected, 12.0, 20);
+      #else
       float reflectedDistance = intersectSculpture(floorPoint, reflected, 12.0, 32);
+      #endif
       if (reflectedDistance > 0.0) {
         vec3 reflectedPoint = floorPoint + reflected * reflectedDistance;
         vec3 reflectedColor = studio(reflect(reflected, normalAt(reflectedPoint)));
@@ -170,6 +249,9 @@ const fragmentSource = `
       vec3 p = origin + ray * distance;
       vec3 n = normalAt(p);
       color = glass(p, ray, n);
+      #ifdef BATBRANCH_MARK
+      color += markLight(p, n);
+      #endif
     }
 
     float vignette = 1.0 - clamp(dot(uv * vec2(.66, .92), uv * vec2(.66, .92)), 0.0, .57);
@@ -193,7 +275,7 @@ function compileShader(gl, type, source) {
   return shader;
 }
 
-export function createGlassRenderer(canvas) {
+export function createGlassRenderer(canvas, {mark = false} = {}) {
   const gl = canvas.getContext('webgl', {alpha: false, antialias: false, depth: false, powerPreference: 'low-power'});
   if (!gl) return null;
 
@@ -204,14 +286,15 @@ export function createGlassRenderer(canvas) {
   let fragment;
   try {
     vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-    fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
+    const source = mark ? '#define BATBRANCH_MARK\n' + fragmentSource : fragmentSource;
+    fragment = compileShader(gl, gl.FRAGMENT_SHADER, source);
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   } catch (error) {
     gl.deleteProgram(program);
-    console.warn('The studio is using its 2D renderer.', error);
+    console.warn('The glass renderer is unavailable.', error);
     return null;
   } finally {
     if (vertex) gl.deleteShader(vertex);
@@ -232,6 +315,7 @@ export function createGlassRenderer(canvas) {
   const orientation = gl.getUniformLocation(program, 'u_orientation');
   const form = gl.getUniformLocation(program, 'u_form');
   const optics = gl.getUniformLocation(program, 'u_optics');
+  const markState = gl.getUniformLocation(program, 'u_mark');
 
   return {
     canvas,
@@ -247,6 +331,7 @@ export function createGlassRenderer(canvas) {
       gl.uniform2f(orientation, scene.yaw, scene.pitch);
       gl.uniform1f(form, scene.form);
       gl.uniform2f(optics, scene.bend, scene.spectrum);
+      if (markState) gl.uniform3f(markState, scene.split, scene.sweep, scene.focus);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };

@@ -31,10 +31,12 @@
   <link rel="stylesheet" href="assets/recognition.css">
   <link rel="stylesheet" href="assets/domain-worlds.css">
   <link rel="stylesheet" href="assets/glass.css">
-  <link rel="stylesheet" href="assets/work.css">
+  <link rel="stylesheet" href="assets/work.css?v=glassmark">
+  <link rel="stylesheet" href="assets/intro.css">
   <script src="assets/glass.js" defer></script>
   <script src="world.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=glassmark" defer></script>
+  <script type="module" src="assets/intro.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#trialtrace">Skip to projects</a>
@@ -51,39 +53,51 @@
   </header>
   <main>
     <section class="cover section" id="home" tabindex="-1" data-world="0" aria-labelledby="cover-title">
-      <div class="cover-intro">
-        <p class="cover-role">Founder <span>·</span> Builder <span>·</span> Options trader</p>
-        <h1 id="cover-title">Bat-<em>Ochir</em><span class="signature-period">.<svg class="signature-bat" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-          <path id="bat-wing" d="M121 60C105 33 73 13 29 9C34 28 26 41 9 46C31 46 43 59 44 80C60 68 76 76 81 99C94 84 109 91 119 111L128 76Z"/>
-          <use href="#bat-wing" transform="translate(240 0) scale(-1 1)"/>
-          <path d="m109 56 1-20 10 10 10-10 1 20c7 9 6 26 1 37l-12 26-12-26c-5-11-6-28 1-37Z"/>
-        </svg></span></h1>
-        <p class="cover-note">I’m building RoamRep, tracing clinical trial evidence, and making worlds you can take apart.</p>
-        <a class="cover-lab glass glass-button glass-glint" href="light-lab/"><span class="prism-mark" aria-hidden="true"></span> Make a glass sculpture</a>
-      </div>
-      <div class="sculpture-stage" hidden>
-        <div class="sculpture-surface" aria-hidden="true"></div>
+      <div class="cover-composition">
+        <div class="cover-intro">
+          <p class="cover-role">Founder <span>·</span> Builder <span>·</span> Options trader</p>
+          <h1 id="cover-title">Bat-<em>Ochir<span>.</span></em></h1>
+          <p class="cover-note">I build tools for following evidence, finding good food, and taking worlds apart.</p>
+          <a class="cover-work" href="#selected-work">See the work <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="glassmark" aria-label="The BatBranch glass mark">
+          <figcaption class="glassmark-caption">
+            <span class="glassmark-hint">The BatBranch mark</span>
+            <button class="glassmark-toggle" type="button" aria-expanded="false" aria-controls="glassmark-routes" hidden>
+              <span class="glassmark-toggle-icon" aria-hidden="true"><i>←</i><i>→</i></span><span data-glassmark-label>Split the glass</span>
+            </button>
+          </figcaption>
+          <div class="glassmark-stage">
+            <div class="glassmark-art" aria-hidden="true">
+              <img class="glassmark-poster" src="assets/glassmark.webp" width="960" height="768" alt="" fetchpriority="high" draggable="false">
+              <img class="glassmark-poster glassmark-poster--split" src="assets/glassmark-split.webp" width="960" height="768" alt="" draggable="false" decoding="async">
+              <canvas class="glassmark-canvas"></canvas>
+            </div>
+            <div class="glassmark-routes" id="glassmark-routes" inert>
+              <a href="#trialtrace" class="glassmark-route glassmark-route--trace">TrialTrace <span aria-hidden="true">↘</span></a>
+              <a href="#roamrep" class="glassmark-route glassmark-route--roam">RoamRep <span aria-hidden="true">↘</span></a>
+              <a href="#worldlayer" class="glassmark-route glassmark-route--world" aria-label="Worlds, WorldLayer and IntellectGrid">Worlds <span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+        </figure>
       </div>
       <nav class="work-strip" id="selected-work" tabindex="-1" aria-labelledby="work-label">
-        <div class="work-strip-heading">
-          <h2 id="work-label">Selected work</h2>
-          <label class="sculpture-control glass glass-glint" hidden>
-            <span><span class="drag-instruction">Drag to </span>preview</span>
-            <input id="sculpture-dial" type="range" min="0" max="2" step="1" value="0" aria-label="Preview a project sculpture" aria-valuetext="TrialTrace">
-          </label>
-        </div>
+        <h2 id="work-label">Selected work</h2>
         <div class="work-entries">
-          <a class="work-entry work-entry--trace" href="#trialtrace" data-preview>
+          <a class="work-entry work-entry--trace" href="#trialtrace">
             <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
             <span><strong>TrialTrace</strong><small>Clinical trial evidence</small></span>
+            <span class="work-arrow" aria-hidden="true">↘</span>
           </a>
-          <a class="work-entry work-entry--roam" href="#roamrep" data-preview>
-            <span class="work-glyph" aria-hidden="true"><i></i><i></i></span>
+          <a class="work-entry work-entry--roam" href="#roamrep">
+            <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
             <span><strong>RoamRep</strong><small>Restaurant discovery</small></span>
+            <span class="work-arrow" aria-hidden="true">↘</span>
           </a>
-          <a class="work-entry work-entry--world" href="#worldlayer" data-preview>
+          <a class="work-entry work-entry--world" href="#worldlayer">
             <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
             <span><strong>WorldLayer <em>&amp;</em> IntellectGrid</strong><small>Interactive worlds</small></span>
+            <span class="work-arrow" aria-hidden="true">↘</span>
           </a>
         </div>
       </nav>
