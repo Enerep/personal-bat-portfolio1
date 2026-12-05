@@ -1,11 +1,11 @@
-# Bat-Ochir — Personal portfolio
+# BatBranch — Bat-Ochir’s portfolio
 
 This is a normal, public-facing personal portfolio website, hosted on **Vercel**. It uses static HTML, CSS, and vanilla JavaScript, with a procedural WebGL background. There is no build step, backend, database, login, or API key requirement.
 
 ## Source of truth (SOT)
 
 - **Authoritative source:** this repository, [Enerep/personal-bat-portfolio1](https://github.com/Enerep/personal-bat-portfolio1), on its existing `master` branch.
-- **Production hosting:** the existing Vercel project at [bat-portfolio.vercel.app](https://bat-portfolio.vercel.app/). 
+- **Production site:** [BatBranch](https://www.batbranch.com/), hosted on the existing Vercel project.
 
 ## Run locally
 

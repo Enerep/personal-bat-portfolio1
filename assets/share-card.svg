@@ -28,11 +28,13 @@
   <path fill="url(#shade)" d="M0 0h1200v630H0z"/>
   <g fill="#f4eff4" font-family="Arial,sans-serif">
     <text x="66" y="77" font-weight="bold" font-size="41" letter-spacing="-5">b.</text>
+    <text x="113" y="72" font-weight="bold" font-size="24" letter-spacing="-.8">BatBranch</text>
     <text x="67" y="215" font-size="16" letter-spacing="2">FOUNDER · BUILDER · OPTIONS TRADER</text>
     <text x="58" y="362" font-size="132" letter-spacing="-8">Bat-<tspan font-family="Georgia,serif" font-style="italic">Ochir</tspan><tspan fill="#d3c4ff">.</tspan></text>
     <path d="M68 489H1132" stroke="#c3b9cf" stroke-opacity=".55"/>
     <text x="68" y="525" fill="#d0c7db" font-size="14" letter-spacing="2">SELECTED WORK</text>
-    <text x="66" y="575" font-size="29">TrialTrace</text><text x="405" y="575" font-size="29">RoamRep</text>
-    <text x="740" y="575" font-size="29">WorldLayer &amp; IntellectGrid</text>
+    <text x="66" y="575" font-size="29">TrialTrace</text>
+    <text x="295" y="575" font-size="29">RoamRep</text>
+    <text x="516" y="575" font-size="29">Light Lab</text>
   </g>
 </svg>
