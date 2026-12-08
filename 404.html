@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Not grown yet — BatBranch</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css?v=6">
+  <style>
+    body { min-height: 100svh; display: grid; place-items: center; padding: 40px var(--gutter); background: radial-gradient(60% 50% at 70% 35%, rgb(182 156 255 / .16), transparent 70%), radial-gradient(40% 40% at 20% 85%, rgb(255 106 61 / .07), transparent 70%), var(--ink-0); overflow: hidden; }
+    .lost { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(20px, 5vw, 80px); max-width: 1100px; width: 100%; }
+    .lost-kicker { margin: 0 0 22px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); display: flex; gap: 10px; align-items: center; }
+    .lost-kicker b { display: inline-grid; place-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--lilac); color: #0a0810; font-weight: 500; box-shadow: 0 0 22px rgb(182 156 255 / .5); }
+    h1 { margin: 0; font-size: clamp(56px, 9vw, 128px); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
+    h1 em { display: block; background: linear-gradient(100deg, var(--lime), var(--glacier) 45%, var(--lilac) 70%, var(--ember)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+    .lost p.lede { max-width: 36ch; }
+    .lost .actions { margin-top: 30px; }
+    .sprout { width: 100%; max-width: 380px; justify-self: center; overflow: visible; }
+    .sprout path { fill: none; stroke-linecap: round; }
+    .stem { stroke: url(#glass); stroke-width: 7; stroke-dasharray: 520; stroke-dashoffset: 520; animation: grow 2.4s var(--ease-out) .3s forwards; filter: drop-shadow(0 0 10px rgb(182 156 255 / .5)); }
+    .twig { stroke: #c9bbff; stroke-opacity: .7; stroke-width: 2.4; stroke-dasharray: 160; stroke-dashoffset: 160; animation: grow 1.6s var(--ease-out) forwards; }
+    .twig:nth-of-type(2) { animation-delay: 1.3s; } .twig:nth-of-type(3) { animation-delay: 1.6s; } .twig:nth-of-type(4) { animation-delay: 1.9s; }
+    .bud { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bloom .9s var(--spring) forwards; }
+    .bud:nth-of-type(1) { animation-delay: 2s; } .bud:nth-of-type(2) { animation-delay: 2.3s; } .bud:nth-of-type(3) { animation-delay: 2.6s; }
+    .tip { fill: #fff; opacity: 0; animation: tip 2s ease-in-out 2.6s infinite alternate; filter: drop-shadow(0 0 12px #fff); }
+    @keyframes grow { to { stroke-dashoffset: 0; } }
+    @keyframes bloom { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+    @keyframes tip { from { opacity: .25; } to { opacity: 1; } }
+    .lost-bat { position: absolute; right: 8%; top: -6%; width: 64px; animation: hover 3s ease-in-out infinite; }
+    .lost-bat .bat-wing { animation: flap .3s ease-in-out infinite alternate; }
+    @keyframes hover { 50% { transform: translate(-14px, 10px) rotate(-6deg); } }
+    @media (max-width: 760px) { .lost { grid-template-columns: 1fr; } .sprout { order: -1; max-width: 220px; } .lost-bat { right: 0; top: 0; } }
+    @media (prefers-reduced-motion: reduce) { .stem, .twig { stroke-dashoffset: 0; animation: none; } .bud { opacity: 1; animation: none; } .tip { opacity: 1; animation: none; } .lost-bat, .lost-bat .bat-wing { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <p class="lost-kicker"><b>404</b><span>This branch hasn’t grown yet</span></p>
+      <h1>Nothing <em>here. Yet.</em></h1>
+      <p class="lede">The page you were after doesn’t exist, or it moved when the site grew. Everything that does exist starts from the seed.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/"><span>Back to the seed</span><span class="btn-icon" aria-hidden="true">↑</span></a>
+        <a class="btn btn-ghost" href="/#skim"><span>The 30-second version</span></a>
+      </div>
+    </div>
+    <svg class="sprout" viewBox="0 0 300 360" aria-hidden="true">
+      <defs><linearGradient id="glass" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7c6cc4"/><stop offset=".6" stop-color="#d9ceff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <path class="stem" d="M150 350 C 140 290, 170 250, 150 200 S 130 110, 160 30"/>
+      <path class="twig" d="M151 215 C 120 200, 95 200, 70 170"/>
+      <path class="twig" d="M146 140 C 180 130, 205 120, 230 92"/>
+      <path class="twig" d="M150 255 C 185 250, 210 240, 236 214"/>
+      <circle class="bud" cx="70" cy="170" r="9" fill="#cdef6f"/>
+      <circle class="bud" cx="230" cy="92" r="9" fill="#ff8a57"/>
+      <circle class="bud" cx="236" cy="214" r="9" fill="#8fd3ff"/>
+      <circle class="tip" cx="160" cy="30" r="6"/>
+    </svg>
+    <svg class="lost-bat bat-svg" viewBox="0 0 64 32" aria-hidden="true">
+      <path class="bat-wing bat-wing--l" d="M30 15 C24 8 14 6 4 9 C9 11 10 14 8 18 C12 16 15 18 16 21 C19 18 23 19 26 21 C27 18 29 17 30 17Z"/>
+      <path class="bat-wing bat-wing--r" d="M34 15 C40 8 50 6 60 9 C55 11 54 14 56 18 C52 16 49 18 48 21 C45 18 41 19 38 21 C37 18 35 17 34 17Z"/>
+      <path class="bat-body" d="M32 10 L29.6 7.2 L30.2 11.4 C28.6 13 28.6 18 32 22 C35.4 18 35.4 13 33.8 11.4 L34.4 7.2Z"/>
+      <circle class="bat-eye" cx="30.9" cy="13.2" r=".7"/><circle class="bat-eye" cx="33.1" cy="13.2" r=".7"/>
+    </svg>
+  </main>
+</body>
+</html>

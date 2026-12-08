@@ -2,295 +2,536 @@
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#211e2b">
-  <meta name="description" content="Projects by Bat-Ochir, founder of RoamRep. Explore TrialTrace and interactive worlds, or make your own glass print in Light Lab.">
-  <title>BatBranch — Bat-Ochir’s portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08070d">
+  <meta name="color-scheme" content="dark">
+  <title>BatBranch — Bat-Ochir, founder &amp; builder</title>
+  <meta name="description" content="Bat-Ochir grows ideas into branches: RoamRep city guides, the IntellectGrid interactive studio, WorldLayer 3D trek maps, and TrialTrace for clinical-trial evidence. Scroll to grow the branch.">
   <link rel="canonical" href="https://www.batbranch.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BatBranch">
-  <meta property="og:title" content="BatBranch — Bat-Ochir’s portfolio">
-  <meta property="og:description" content="Projects by Bat-Ochir, founder of RoamRep. Explore TrialTrace and interactive worlds, or make your own glass print in Light Lab.">
+  <meta property="og:title" content="BatBranch — Bat-Ochir, founder &amp; builder">
+  <meta property="og:description" content="A glass branch you grow by scrolling. RoamRep, IntellectGrid, WorldLayer, TrialTrace and more, each one playable on the page.">
   <meta property="og:url" content="https://www.batbranch.com/">
   <meta property="og:image" content="https://www.batbranch.com/assets/share-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BatBranch by Bat-Ochir, featuring TrialTrace, RoamRep, and Light Lab beside a folded lilac sculpture.">
+  <meta property="og:image:alt" content="Bat-Ochir’s name beside BatBranch’s glowing glass letter b.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BatBranch — Bat-Ochir’s portfolio">
-  <meta name="twitter:description" content="Projects by Bat-Ochir, founder of RoamRep. Explore TrialTrace and interactive worlds, or make your own glass print in Light Lab.">
+  <meta name="twitter:title" content="BatBranch — Bat-Ochir, founder &amp; builder">
+  <meta name="twitter:description" content="A glass branch you grow by scrolling. Every project is playable on the page.">
   <meta name="twitter:image" content="https://www.batbranch.com/assets/share-card.png">
-  <meta name="twitter:image:alt" content="BatBranch by Bat-Ochir, featuring TrialTrace, RoamRep, and Light Lab beside a folded lilac sculpture.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "Person", "@id": "https://www.batbranch.com/#bat", "name": "Bat-Ochir", "alternateName": "Bat", "url": "https://www.batbranch.com/", "email": "mailto:batcontact.help@gmail.com", "jobTitle": "Founder and builder", "sameAs": ["https://github.com/Enerep", "https://www.linkedin.com/in/bat-art/"], "knowsAbout": ["Interactive web design", "WebGL", "City guides", "Clinical-trial evidence"]},
+    {"@type": "WebSite", "@id": "https://www.batbranch.com/#site", "url": "https://www.batbranch.com/", "name": "BatBranch", "author": {"@id": "https://www.batbranch.com/#bat"}},
+    {"@type": "Organization", "name": "RoamRep", "url": "https://www.roamrep.com", "founder": {"@id": "https://www.batbranch.com/#bat"}},
+    {"@type": "Organization", "name": "IntellectGrid", "url": "https://www.intellectgrid.si/", "founder": {"@id": "https://www.batbranch.com/#bat"}}
+  ]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/achievements.css">
-  <link rel="stylesheet" href="assets/wayfinding.css?v=honors">
-  <link rel="stylesheet" href="assets/recognition.css">
-  <link rel="stylesheet" href="assets/domain-worlds.css">
-  <link rel="stylesheet" href="assets/glass.css">
-  <link rel="stylesheet" href="assets/work.css?v=glassmark">
-  <link rel="stylesheet" href="assets/intro.css">
-  <script src="assets/glass.js" defer></script>
-  <script src="world.js" defer></script>
-  <script src="script.js?v=glassmark" defer></script>
-  <script type="module" src="assets/intro.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css?v=6">
+  <link rel="stylesheet" href="styles/toys.css?v=6">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js?v=6"></script>
 </head>
 <body>
-  <a class="skip-link" href="#trialtrace">Skip to projects</a>
-  <div class="world" aria-hidden="true"><div class="world-fallback"></div><canvas id="world-canvas"></canvas><div class="world-shade"></div><div class="world-grain"></div></div>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="BatBranch, home"><span class="brand-symbol" aria-hidden="true">b.</span><span class="brand-name">BatBranch</span></a>
-    <nav class="header-nav glass glass-nav glass-glint" aria-label="Main navigation">
-      <a class="index-button" href="#selected-work" data-open-index aria-haspopup="dialog">Work <span aria-hidden="true">+</span></a>
-      <a class="lab-nav" href="light-lab/">Light Lab</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="motion-toggle glass" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Motion on</span></button>
+  <a class="skip-link" href="#roamrep">Skip to the work</a>
+
+  <div class="world" aria-hidden="true">
+    <div class="world-fallback"></div>
+    <canvas id="world"></canvas>
+    <div class="world-veil"></div>
+  </div>
+  <div class="bud-label" aria-hidden="true"><span class="bud-label-no"></span><span class="bud-label-name"></span><span class="bud-label-hint">Click to fly there</span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="BatBranch, back to the top"><span class="brand-b" aria-hidden="true">b<i>.</i></span><span class="brand-word">BatBranch</span></a>
+    <p class="chapter-readout" aria-hidden="true"><span class="chapter-no">00</span><span class="chapter-sep">/</span><span class="chapter-name">The seed</span></p>
+    <div class="topbar-actions">
+      <div class="view-switch" role="group" aria-label="How to view this site">
+        <button type="button" data-view="explore" aria-pressed="true">Explore</button>
+        <button type="button" data-view="skim" aria-pressed="false">Skim<span class="hide-sm"> in 30s</span></button>
+      </div>
+      <button class="cmdk" type="button" data-open-palette aria-keyshortcuts="Meta+K Control+K" aria-label="Jump anywhere"><span class="cmdk-label">Jump to…</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause motion"><span class="motion-glyph" aria-hidden="true"></span></button>
+    </div>
   </header>
-  <main>
-    <section class="cover section" id="home" tabindex="-1" data-world="0" aria-labelledby="cover-title">
-      <div class="cover-composition">
-        <div class="cover-intro">
-          <p class="cover-role">Founder <span>·</span> Builder <span>·</span> Options trader</p>
-          <h1 id="cover-title">Bat-<em>Ochir<span>.</span></em></h1>
-          <p class="cover-note">I’m building <a href="#roamrep">RoamRep</a>, tracing trial evidence, and making worlds you can take apart.</p>
-          <a class="cover-work" href="#selected-work">See the work <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure class="glassmark" aria-label="The BatBranch glass mark">
-          <figcaption class="glassmark-caption">
-            <span class="glassmark-hint">The BatBranch mark</span>
-            <button class="glassmark-toggle" type="button" aria-expanded="false" aria-controls="glassmark-routes" hidden>
-              <span class="glassmark-toggle-icon" aria-hidden="true"><i>←</i><i>→</i></span><span data-glassmark-label>Split the glass</span>
-            </button>
-          </figcaption>
-          <div class="glassmark-stage">
-            <div class="glassmark-art" aria-hidden="true">
-              <img class="glassmark-poster" src="assets/glassmark.webp" width="960" height="768" alt="" fetchpriority="high" draggable="false">
-              <img class="glassmark-poster glassmark-poster--split" src="assets/glassmark-split.webp" width="960" height="768" alt="" draggable="false" decoding="async">
-              <canvas class="glassmark-canvas"></canvas>
-            </div>
-            <div class="glassmark-routes" id="glassmark-routes" inert>
-              <a href="#trialtrace" class="glassmark-route glassmark-route--trace">TrialTrace <span aria-hidden="true">↘</span></a>
-              <a href="#roamrep" class="glassmark-route glassmark-route--roam">RoamRep <span aria-hidden="true">↘</span></a>
-              <a href="#worldlayer" class="glassmark-route glassmark-route--world" aria-label="Worlds, WorldLayer and IntellectGrid">Worlds <span aria-hidden="true">↘</span></a>
-            </div>
-          </div>
-        </figure>
-      </div>
-      <nav class="work-strip" id="selected-work" tabindex="-1" aria-labelledby="work-label">
-        <h2 id="work-label">Selected work</h2>
-        <div class="work-entries">
-          <a class="work-entry work-entry--trace" href="#trialtrace">
-            <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span><strong>TrialTrace</strong><small>Clinical trial evidence</small></span>
-            <span class="work-arrow" aria-hidden="true">↘</span>
-          </a>
-          <a class="work-entry work-entry--roam" href="#roamrep">
-            <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span><strong>RoamRep</strong><small>Restaurant discovery</small></span>
-            <span class="work-arrow" aria-hidden="true">↘</span>
-          </a>
-          <a class="work-entry work-entry--world" href="#worldlayer">
-            <span class="work-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span><strong>WorldLayer <em>&amp;</em> IntellectGrid</strong><small>Interactive worlds</small></span>
-            <span class="work-arrow" aria-hidden="true">↘</span>
-          </a>
-        </div>
-      </nav>
-    </section>
 
-    <aside class="honors-preview section" aria-label="Featured honors">
-      <a class="honors-preview-link" href="#highlights"><span class="honors-prism" aria-hidden="true"></span>Honors &amp; learning</a>
-      <ul class="honors-preview-list">
-        <li>Summa cum laude</li>
-        <li>40+ certifications</li>
-        <li>2nd place, university app contest</li>
-      </ul>
-    </aside>
+  <nav class="branch-map" aria-label="Chapters"><ol></ol></nav>
+  <div class="progress-rail" aria-hidden="true"><i></i></div>
 
-    <section class="trial-feature section" id="trialtrace" data-world="0.025" tabindex="-1" aria-labelledby="trial-title">
-      <div class="trial-copy reveal">
-        <p class="project-kicker">Latest project <span>/</span> Open-source research</p>
-        <h2 id="trial-title">Trial<em>Trace</em></h2>
-        <p class="trial-question">Has anyone tried this drug for this condition?</p>
-        <p class="trial-description">I built TrialTrace to follow that question through clinical trial records. You can see what researchers tested, why a study stopped, and where the evidence runs out.</p>
-        <div class="trial-links">
-          <a class="trial-launch" href="https://trial-trace.vercel.app/" target="_blank" rel="noopener noreferrer">Open TrialTrace</a>
-          <a class="trial-source" href="https://github.com/Enerep/TrialTrace" target="_blank" rel="noopener noreferrer">Source code</a>
+  <main id="main">
+    <!-- ============ 00 · THE SEED ============ -->
+    <section class="hero chapter" id="home" data-station="0" data-title="The seed" data-accent="#b49cff" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-status"><span class="live-dot" aria-hidden="true"></span><span>Now building <a href="#roamrep">RoamRep</a><span class="hide-sm"> · Bali and Bangkok are live</span></span></p>
+        <h1 class="hero-title" id="hero-title"><span class="hero-line"><span>Bat-</span></span><span class="hero-line"><em>Ochir.</em></span></h1>
+        <p class="hero-lede">Founder and builder. I grow small ideas into working things: <a href="#roamrep" style="--c:var(--lime)">city guides</a>, <a href="#intellectgrid" style="--c:var(--ember)">an interactive web studio</a>, <a href="#worldlayer" style="--c:var(--glacier)">3D trek maps</a> and <a href="#trialtrace" style="--c:var(--lilac)">tools that trace medical evidence</a>.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#roamrep"><span>Grow the branch</span><span class="btn-icon" aria-hidden="true">↓</span></a>
+          <button class="btn btn-ghost" type="button" data-view="skim"><span>The 30-second version</span></button>
         </div>
       </div>
-      <article class="dossier" aria-labelledby="dossier-title">
-        <header class="dossier-header"><span>Example search</span><time datetime="2026-12-04">04 Dec 2026</time></header>
-        <h3 id="dossier-title">Simvastatin <span>×</span><br><em>Multiple sclerosis</em></h3>
-        <div class="record-graphic" aria-hidden="true">
-          <div class="record-stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <p class="record-count"><strong>11</strong> registered trials <span>·</span> <strong>1</strong> never answered</p>
-        <details class="record-disclosure">
-          <summary><span>Trace the withdrawn trial</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
-          <div class="record-body">
-            <p><strong>Zero participants enrolled.</strong> The registry lists the study as withdrawn and gives no reason for the withdrawal.</p>
-            <a href="https://clinicaltrials.gov/study/NCT00429442" target="_blank" rel="noopener noreferrer">Read record NCT00429442</a>
-          </div>
-        </details>
-        <a class="dossier-link" href="https://trial-trace.vercel.app/search?drug=Simvastatin&amp;condition=Multiple+Sclerosis" target="_blank" rel="noopener noreferrer">Open the full search</a>
-      </article>
-    </section>
-
-    <section class="project section roam-section" id="roamrep" tabindex="-1" data-world="0.19" aria-labelledby="roam-title">
-      <div class="project-copy reveal">
-        <p class="project-kicker">Founder <span>/</span> Restaurant discovery</p>
-        <h2 id="roam-title">Roam<em>Rep</em></h2>
-        <p class="project-description">I’m building RoamRep to help people decide where to eat. It pairs AI-powered recommendations with websites that give each restaurant its own identity.</p>
-        <a class="pill-link lime" href="https://www.roamrep.com" target="_blank" rel="noopener noreferrer">Explore RoamRep <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="roam-art project-art reveal" data-parallax="0.06">
-        <img src="assets/roamrep-exchange.svg" width="800" height="700" alt="A lime ribbon loops through floating sculptural forms" loading="lazy">
-      </div>
-    </section>
-
-    <section class="highlights section" id="highlights" data-world="0.29" aria-labelledby="highlights-title" tabindex="-1">
-      <div class="highlights-heading reveal">
-        <h2 id="highlights-title">Honors <em>&amp; learning.</em></h2>
-      </div>
-      <div class="achievements">
-        <article class="achievement reveal"><span class="achievement-label">THE FOUNDATION<span class="award-spark" aria-hidden="true">✦</span></span><h3>Summa<br><em>cum laude.</em></h3><p>Graduated with highest honors.</p></article>
-        <article class="achievement achievement--learning reveal"><span class="achievement-label">STILL LEARNING<span class="award-spark" aria-hidden="true">✦</span></span><h3>40+<br> <em>certifications.</em></h3><p>A few rabbit holes. A lot of follow-through.</p><a href="https://enerep.github.io/BatCertificate/" target="_blank" rel="noopener noreferrer">Browse the certificates ↗</a></article>
-        <article class="achievement reveal"><span class="achievement-label">THE APP CONTEST<span class="award-spark" aria-hidden="true">✦</span></span><h3>2nd<br><em>place.</em></h3><p>DiceDecide · UNM / CNM<br>University app contest · 2023</p><a href="https://appcontest.unm.edu/spring-2023-contest/fall-2023-contest-winners.html" target="_blank" rel="noopener noreferrer">View the award ↗</a><a href="https://github.com/Enerep/App-Contest" target="_blank" rel="noopener noreferrer">Explore DiceDecide ↗</a></article>
-        <article class="achievement reveal"><span class="achievement-label">THE HACKATHON<span class="award-spark" aria-hidden="true">✦</span></span><h3>Top<br><em>8.</em></h3><p>.Human · University hackathon<br>From idea to a live demo.</p><a href="https://dothuman.netlify.app" target="_blank" rel="noopener noreferrer">Explore .Human ↗</a></article>
-      </div>
-      <nav class="learning-links" aria-label="Ideas and experiments">
-        <p class="eyebrow reveal">Writing &amp; experiments</p>
-        <a class="learning-link reveal" href="https://ai-acceleration-cyan.vercel.app" target="_blank" rel="noopener noreferrer"><span class="learning-index">01</span><span class="learning-body"><span class="learning-title">A case for<br><em>AI acceleration.</em></span><span class="learning-description">How I think about what comes next.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
-        <a class="learning-link reveal" href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer"><span class="learning-index">02</span><span class="learning-body"><span class="learning-title">The rest of<br><em>the experiments.</em></span><span class="learning-description">The useful, the unusual, and the work in progress.</span></span><span class="learning-arrow" aria-hidden="true">↗</span></a>
-      </nav>
-    </section>
-
-    <section class="project section worldlayer-section" id="worldlayer" tabindex="-1" data-world="0.38" aria-labelledby="worldlayer-title">
-      <div class="project-copy reveal">
-        <p class="project-kicker">Interactive experiments</p>
-        <h2 id="worldlayer-title">WorldLayer<br><em>&amp; IntellectGrid</em></h2>
-        <p class="project-description">Two domains I own, each with something to play with. Peel back a mountain in WorldLayer. Pull a ribbon sculpture apart in IntellectGrid.</p>
-        <nav class="domain-links" aria-label="Explore the two experiments">
-          <a class="domain-link domain-link--worldlayer" href="https://www.worldlayer.si/" target="_blank" rel="noopener noreferrer"><span><strong>worldlayer.si</strong><small>Generate worlds. Explore the layers.</small></span><span class="domain-link-arrow" aria-hidden="true">↗</span></a>
-          <a class="domain-link domain-link--intellectgrid" href="https://www.intellectgrid.si/" target="_blank" rel="noopener noreferrer"><span><strong>intellectgrid.si</strong><small>Connected forms. A little disorder.</small></span><span class="domain-link-arrow" aria-hidden="true">↗</span></a>
+      <div class="hero-seed">
+        <button class="seed-hint" type="button" data-split aria-expanded="false" aria-controls="seed-routes"><span class="seed-hint-dot" aria-hidden="true"></span><span data-seed-hint>Split the glass</span></button>
+        <nav class="seed-routes" id="seed-routes" aria-label="Pieces of the b.">
+          <a href="#trialtrace" data-piece="stem" style="--c:var(--lilac)">TrialTrace <span aria-hidden="true">↘</span></a>
+          <a href="#roamrep" data-piece="bowl" style="--c:var(--lime)">RoamRep <span aria-hidden="true">↘</span></a>
+          <a href="#intellectgrid" data-piece="dot" style="--c:var(--ember)">IntellectGrid <span aria-hidden="true">↘</span></a>
         </nav>
       </div>
-      <div class="domain-showcase project-art reveal">
-        <a class="domain-preview domain-preview--worldlayer" href="https://www.worldlayer.si/" target="_blank" rel="noopener noreferrer" aria-label="Explore WorldLayer’s interactive terrain"><span class="domain-preview-bar"><span><i aria-hidden="true"></i> worldlayer.si</span><span aria-hidden="true">01 / MAKE WORLDS ↗</span></span><img src="assets/worldlayer-preview.jpg" width="1280" height="720" alt="WorldLayer’s lime mountain terrain floating in separated geological layers" loading="lazy"></a>
-        <a class="domain-preview domain-preview--intellectgrid" href="https://www.intellectgrid.si/" target="_blank" rel="noopener noreferrer" aria-label="Explore IntellectGrid’s interactive sculptures"><span class="domain-preview-bar"><span><i aria-hidden="true"></i> intellectgrid.si</span><span aria-hidden="true">02 / BREAK THE PATTERN ↗</span></span><img src="assets/intellectgrid-preview.jpg" width="1280" height="720" alt="IntellectGrid’s interwoven charcoal ribbon sculpture on an ivory canvas" loading="lazy"></a>
-      </div>
+      <dl class="hero-facts">
+        <div><dt>Ventures</dt><dd>3 live</dd></div>
+        <div><dt>Projects on this page</dt><dd>7 playable</dd></div>
+        <div><dt>Graduated</dt><dd>Summa cum laude</dd></div>
+        <div><dt>Certifications</dt><dd>40+</dd></div>
+      </dl>
+      <p class="scroll-cue" aria-hidden="true"><span class="scroll-cue-line"></span>Scroll to grow · <kbd>⌘K</kbd> to jump</p>
     </section>
 
-    <section class="lab-feature section" id="light-lab" tabindex="-1" aria-labelledby="light-lab-title">
-      <div class="lab-feature-copy">
-        <h2 id="light-lab-title">Light <em>Lab.</em></h2>
-        <p>Shape a glass sculpture and see how it splits the light. Keep the image or send someone a link to your exact settings.</p>
-        <a class="glass glass-button glass-button--bright" href="light-lab/"><span class="prism-mark" aria-hidden="true"></span> Open Light Lab</a>
-      </div>
-      <a class="lab-feature-image" href="light-lab/?form=knot&amp;light=ember&amp;bend=100&amp;yaw=-11" aria-label="Remix the Ember knot in Light Lab">
-        <img src="assets/light-lab-ember.webp" width="800" height="600" alt="" loading="lazy">
-        <span class="lab-feature-caption glass glass-button">Remix this sculpture</span>
-      </a>
-    </section>
-
-    <section class="project section discovery-section" id="discovery" tabindex="-1" data-world="0.57" aria-labelledby="discovery-title">
-      <div class="project-copy reveal">
-        <p class="project-kicker">Research explorer</p>
-        <h2 id="discovery-title">Discovery<br><em>Galaxy</em></h2>
-        <p class="project-description">Pick a gene in the 3D map and follow its connections back to the studies behind them.</p>
-        <div class="project-meta"><span>Design & development</span><span>Research preview</span></div>
-        <a class="corpus-credit" href="https://hub.xerj.org/corpus/enerep--discover-galaxy" target="_blank" rel="noopener noreferrer"><span class="corpus-mark" aria-hidden="true">✦</span><span class="corpus-credit-copy"><small class="corpus-label">OPEN-SOURCE RECOGNITION</small><strong>Selected for XERJ Corpus Hub</strong><small>Discover Galaxy · licence cleared</small></span><span class="corpus-arrow" aria-hidden="true">↗</span></a>
-        <div class="project-actions"><a class="pill-link" href="https://discover-galaxy-web.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the galaxy <span aria-hidden="true">↗</span></a><a class="source-link" href="https://github.com/Enerep/discover-galaxy" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
-      </div>
-      <div class="galaxy-art project-art reveal">
-        <div class="galaxy-field">
-          <svg class="galaxy-connections" viewBox="0 0 600 560" aria-hidden="true">
-            <defs><radialGradient id="galaxyHalo"><stop stop-color="#e6b185" stop-opacity=".22"/><stop offset="1" stop-color="#e6b185" stop-opacity="0"/></radialGradient></defs>
-            <circle cx="300" cy="280" r="240" fill="url(#galaxyHalo)"/>
-            <g fill="none" stroke="#bca18c" stroke-opacity=".27">
-              <path d="M300 260L145 155L80 300L225 400L300 260L430 115L500 300L390 430L300 260L145 155L430 115M80 300L300 260L500 300M225 400L390 430M145 155L390 430"/>
-              <ellipse cx="300" cy="280" rx="242" ry="116" transform="rotate(-26 300 280)" stroke-dasharray="2 12"/>
-              <ellipse cx="300" cy="280" rx="226" ry="208" stroke-dasharray="2 14"/>
-            </g>
-            <g class="gene-traces">
-              <path class="trace-apoe" pathLength="1" d="M300 260L145 155"/>
-              <path class="trace-trem" pathLength="1" d="M300 260L430 115"/>
-              <path class="trace-abca" pathLength="1" d="M300 260L390 430"/>
-            </g>
-          </svg>
-          <div class="galaxy-core" aria-hidden="true"></div>
-          <button class="galaxy-node node-apoe active" type="button" data-gene="APOE" aria-pressed="true"><span></span>APOE</button>
-          <button class="galaxy-node node-trem" type="button" data-gene="TREM2" aria-pressed="false"><span></span>TREM2</button>
-          <button class="galaxy-node node-abca" type="button" data-gene="ABCA1" aria-pressed="false"><span></span>ABCA1</button>
-          <span class="galaxy-dot dot-one" aria-hidden="true"></span><span class="galaxy-dot dot-two" aria-hidden="true"></span><span class="galaxy-dot dot-three" aria-hidden="true"></span>
+    <!-- ============ 01 · ROAMREP ============ -->
+    <section class="chapter branch" id="roamrep" data-station="1" data-title="RoamRep" data-accent="#cdef6f" style="--accent:var(--lime)" aria-labelledby="roam-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">01</span><span>Founder</span><span>City guides</span></p>
+        <h2 class="branch-title" id="roam-title">Roam<em>Rep</em></h2>
+        <p class="lede">Small, sourced city guides for where to eat, where to get coffee and where to spend the night. Bali and Bangkok are live. Chiang Mai, Saigon, Seoul and Tokyo are next.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://www.roamrep.com" target="_blank" rel="noopener noreferrer"><span>Explore RoamRep</span><span class="btn-icon" aria-hidden="true">↗</span></a>
         </div>
-        <div class="galaxy-detail" aria-live="polite">
-          <span class="small-label">Selected gene</span>
-          <p id="gene-description"><strong>APOE</strong> · Follow a gene to its protein, related findings, and original studies.</p>
-          <a id="gene-link" href="https://discover-galaxy-web.vercel.app/" target="_blank" rel="noopener noreferrer">Follow the evidence</a>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Founder</dd></div>
+          <div><dt>Live</dt><dd>Bali · Bangkok</dd></div>
+          <div><dt>Next</dt><dd>4 cities</dd></div>
+        </dl>
+      </div>
+      <div class="branch-play panel">
+        <header class="panel-head"><p class="panel-kicker">Try it</p><h3 class="panel-title">What’s good <em>right now?</em></h3><p class="panel-note">Live local time in each city, and where RoamRep’s guides point you at this hour.</p></header>
+        <div class="toy toy-roam" data-toy="roamrep">
+          <div class="roam-cities">
+            <article class="roam-city" data-city="bali" data-tz="Asia/Makassar" data-country="Indonesia" data-tagline="Good food. Coffee. Better nights.">
+              <h4>Bali</h4>
+              <ul class="roam-spots">
+                <li data-cat="eat">Annapurna Agni</li><li data-cat="coffee">Revolver Seminyak</li><li data-cat="coffee">BAKED. Berawa</li><li data-cat="night">Potato Head Beach Club</li><li data-cat="night">The Lawn</li>
+              </ul>
+            </article>
+            <article class="roam-city" data-city="bangkok" data-tz="Asia/Bangkok" data-country="Thailand" data-tagline="Street food, coffee bars and rooftop nights.">
+              <h4>Bangkok</h4>
+              <ul class="roam-spots">
+                <li data-cat="eat">Jay Fai</li><li data-cat="eat">Somtum Der</li><li data-cat="coffee">Factory Coffee</li><li data-cat="night">Sing Sing Theater</li><li data-cat="night">Tichuca</li>
+              </ul>
+            </article>
+          </div>
+          <p class="roam-next"><span>Next on the map</span><i>Chiang Mai</i><i>Saigon</i><i>Seoul</i><i>Tokyo</i></p>
         </div>
       </div>
     </section>
 
-    <section class="project section proof-section" id="proofpatch" tabindex="-1" data-world="0.74" aria-labelledby="proof-title">
-      <div class="project-copy reveal">
-        <p class="project-kicker">Developer tool</p>
-        <h2 id="proof-title">Proof<em>Patch</em></h2>
-        <p class="project-description">A local tool that runs project checks and browser scenarios, then keeps the evidence in a readable report. For the work that comes after “it should work.”</p>
-        <div class="project-meta"><span>Design & development</span><span>First working version</span></div>
-        <a class="pill-link" href="https://github.com/Enerep/PROOFPATCH" target="_blank" rel="noopener noreferrer">Discover ProofPatch <span aria-hidden="true">↗</span></a>
+    <!-- ============ 02 · INTELLECTGRID ============ -->
+    <section class="chapter branch" id="intellectgrid" data-station="2" data-title="IntellectGrid" data-accent="#ff6a3d" style="--accent:var(--ember)" aria-labelledby="ig-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">02</span><span>Studio</span><span>Interactive web</span></p>
+        <h2 class="branch-title" id="ig-title">Intellect<em>Grid</em></h2>
+        <p class="lede">My interactive web studio. We design and build launch pages, product stories and 3D experiences that people stop to play with. Hand-written WebGL, fast on every phone, live in weeks.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://www.intellectgrid.si/#contact" target="_blank" rel="noopener noreferrer"><span>Start a project</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://www.intellectgrid.si/#work" target="_blank" rel="noopener noreferrer"><span>See the lab</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt>Signature hero</dt><dd>~2 weeks</dd></div>
+          <div><dt>Launch page</dt><dd>3–4 weeks</dd></div>
+          <div><dt>Interactive explainer</dt><dd>~3 weeks</dd></div>
+        </dl>
       </div>
-      <div class="proof-art project-art reveal"><div class="proof-orbit" aria-hidden="true"></div><div class="terminal"><div class="terminal-top"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PROOFPATCH / EXAMPLE RUN</span><span aria-hidden="true">↗</span></div><div class="terminal-body"><p class="terminal-command"><span>~</span> proofpatch verify</p><div class="check-line" data-check="0"><span class="check-symbol">○</span><span>Project checks</span><span class="check-result">READY</span></div><div class="check-line" data-check="1"><span class="check-symbol">○</span><span>Browser scenarios</span><span class="check-result">READY</span></div><div class="check-line" data-check="2"><span class="check-symbol">○</span><span>Evidence report</span><span class="check-result">READY</span></div><div class="terminal-status" id="proof-status" role="status">A little less guesswork.</div><button class="terminal-run" type="button" id="run-proof">Play example <span aria-hidden="true">↗</span></button></div><div class="terminal-bottom">ILLUSTRATIVE DEMO · NO CHECKS RUN IN THIS PAGE</div></div></div>
+      <div class="branch-play panel">
+        <header class="panel-head"><p class="panel-kicker">Try it · Study 003</p><h3 class="panel-title">Signal <em>Field.</em></h3><p class="panel-note">A study from the IntellectGrid lab, rebuilt for this page. Every needle sits on its own spring and turns to face you. Click or tap to send a pulse through it.</p></header>
+        <div class="toy toy-signal" data-toy="signal">
+          <canvas class="signal-canvas" role="img" aria-label="A field of needles that turn toward your pointer. Click to send a pulse."></canvas>
+          <div class="signal-bar"><span class="signal-count">Needles: —</span><button class="chip" type="button" data-signal-pulse>Send a pulse</button></div>
+        </div>
+        <a class="browser-frame" href="https://www.intellectgrid.si/" target="_blank" rel="noopener noreferrer" aria-label="Visit intellectgrid.si">
+          <span class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">intellectgrid.si</span><span class="browser-go" aria-hidden="true">↗</span></span>
+          <img src="assets/shots/intellectgrid-hero.jpg" width="1600" height="1000" alt="IntellectGrid’s homepage: “Interfaces worth touching” beside a charcoal ribbon knot." loading="lazy" decoding="async">
+        </a>
+      </div>
     </section>
 
-    <section class="pursuits section" id="pursuits" tabindex="-1" data-world="0.86" aria-labelledby="pursuits-title">
-      <div class="pursuits-heading reveal"><p class="eyebrow">Other pursuits</p><h2 id="pursuits-title">Markets <em>&amp; marketing.</em></h2></div>
-      <div class="pursuit-list">
-        <article class="pursuit-row reveal"><span class="pursuit-number">I.</span><div><h3>Options trading.</h3><p>Options trading, with QQQ as my go-to instrument. Plus a few experiments where markets meet vision and language models.</p><a class="text-link" href="https://github.com/Enerep/multimodality-API_stock_trading" target="_blank" rel="noopener noreferrer">Multimodal stock trading <span aria-hidden="true">↗</span></a></div><div class="market-art" aria-hidden="true"><div class="market-favorite"><strong>QQQ</strong><span>MY GO-TO INSTRUMENT</span></div><svg viewBox="0 0 260 100"><path d="M0 80H260M10 5V90" stroke="currentColor" opacity=".2" fill="none"/><path d="M10 76L88 76L218 18" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 76L88 76L218 18L218 80L10 80Z" fill="currentColor" opacity=".06"/><circle cx="218" cy="18" r="4" fill="currentColor"/></svg><span>RISK / POSSIBILITY</span></div></article>
-        <article class="pursuit-row reveal"><span class="pursuit-number">II.</span><div><h3>Growing an audience.</h3><p>Instagram marketing with a 50K+ audience. Creative thinking, distribution, and selected marketing projects, including ENE.</p><span class="pursuit-tag">MARKETING & GROWTH</span></div><div class="audience-art" aria-label="An Instagram audience of more than 50,000"><strong>50K<span>+</span></strong><span>INSTAGRAM AUDIENCE</span></div></article>
+    <!-- ============ 03 · WORLDLAYER ============ -->
+    <section class="chapter branch" id="worldlayer" data-station="3" data-title="WorldLayer" data-accent="#8fd3ff" style="--accent:var(--glacier)" aria-labelledby="wl-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">03</span><span>Product</span><span>3D trek maps</span></p>
+        <h2 class="branch-title" id="wl-title">World<em>Layer</em></h2>
+        <p class="lede">Interactive 3D trek maps for tour operators. WorldLayer turns an itinerary into a map on real terrain, so travellers see every climb and every night at altitude before they book.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://www.worldlayer.si/" target="_blank" rel="noopener noreferrer"><span>Visit worldlayer.si</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Enerep/worldlayer-si" target="_blank" rel="noopener noreferrer"><span>Source</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt>JavaScript</dt><dd>38 KB</dd></div>
+          <div><dt>Dependencies</dt><dd>0</dd></div>
+          <div><dt>Terrain samples</dt><dd>1.28 M</dd></div>
+          <div><dt>Trackers</dt><dd>0</dd></div>
+        </dl>
+      </div>
+      <div class="branch-play panel">
+        <header class="panel-head"><p class="panel-kicker">Try it · The real embed</p><h3 class="panel-title">Walk to <em>Everest Base Camp.</em></h3><p class="panel-note">This is WorldLayer’s live embed, as it would sit on a tour operator’s page. Drag the terrain, pick a day, or press play.</p></header>
+        <div class="toy toy-embed" data-toy="worldlayer">
+          <div class="browser-frame browser-frame--light">
+            <span class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url"><b>yourcompany.com</b>/treks/everest-base-camp</span><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live demo</span></span>
+            <div class="embed-stage">
+              <img src="assets/shots/worldlayer-everest.jpg" width="1600" height="1000" alt="WorldLayer’s Everest Base Camp map: the route from Lukla to Lobuche drawn on 3D terrain, with an altitude profile." loading="lazy" decoding="async">
+              <button class="embed-load" type="button" data-embed-src="https://www.worldlayer.si/treks/everest-base-camp/?embed"><span class="embed-load-ring" aria-hidden="true"></span><span>Load the live 3D map</span></button>
+            </div>
+          </div>
+          <p class="embed-note">12 days · 115.1 km · highest point 5,644 m · map data from OpenStreetMap, terrain from Mapzen and SRTM</p>
+        </div>
       </div>
     </section>
 
-    <section class="about section" id="about" tabindex="-1" data-world="0.94" aria-labelledby="about-title">
-      <div class="about-top reveal"><p class="eyebrow">Away from the screen</p><span class="human-spark" aria-hidden="true">✳</span></div>
-      <h2 class="about-title reveal" id="about-title">Hi, I’m <span class="unbroken">Bat-Ochir.</span><br>Call me <em>Bat.</em></h2>
-      <div class="about-body"><p class="about-statement reveal">I’d like to live in Southeast Asia one day.</p><div class="about-personal reveal"><p>I play chess, basketball, and volleyball, and I do hip hop choreography. I speak four languages.</p><a class="text-link" href="mailto:batcontact.help@gmail.com?subject=R%C3%A9sum%C3%A9%20request">The résumé, on request <span aria-hidden="true">↗</span></a></div></div>
+    <!-- ============ 04 · TRIALTRACE ============ -->
+    <section class="chapter branch" id="trialtrace" data-station="4" data-title="TrialTrace" data-accent="#b69cff" style="--accent:var(--lilac)" aria-labelledby="tt-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">04</span><span>Open source</span><span>Research tool</span></p>
+        <h2 class="branch-title" id="tt-title">Trial<em>Trace</em></h2>
+        <p class="lede"><strong>Has anyone tried this drug for this condition?</strong> TrialTrace follows that question through the clinical-trial registries: what researchers tested, why studies stopped, and where the evidence runs out.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://trial-trace.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Open TrialTrace</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Enerep/TrialTrace" target="_blank" rel="noopener noreferrer"><span>Source</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt>Registry</dt><dd>ClinicalTrials.gov</dd></div>
+          <div><dt>Plus</dt><dd>Open Targets · PubMed</dd></div>
+          <div><dt>Licence</dt><dd>Open source</dd></div>
+        </dl>
+      </div>
+      <div class="branch-play panel panel--wide">
+        <header class="panel-head"><p class="panel-kicker">Try it · Real data</p><h3 class="panel-title">Trace <em>a question.</em></h3><p class="panel-note">Six real searches, saved from TrialTrace. Pick one and watch the trials land on the timeline. Hover or tap any trial to read its record.</p></header>
+        <div class="toy toy-trace" data-toy="trialtrace">
+          <div class="trace-presets" role="radiogroup" aria-label="Example questions"></div>
+          <div class="trace-run">
+            <ol class="trace-log" aria-hidden="true"></ol>
+            <p class="trace-answer" aria-live="polite">Simvastatin has been tested in multiple sclerosis in 11 registered trials: 1 showed a significant difference, 6 reported an outcome and 4 never answered the question.</p>
+          </div>
+          <div class="trace-bar" role="group" aria-label="How the trials ended. Choose an outcome to highlight it."></div>
+          <div class="trace-chart">
+            <canvas class="trace-canvas" role="img" aria-label="Timeline of trials from start to completion"></canvas>
+            <div class="trace-tip" aria-hidden="true"></div>
+          </div>
+          <div class="trace-detail" aria-live="polite"></div>
+          <form class="trace-ask" action="https://trial-trace.vercel.app/search" method="get" target="_blank" rel="noopener noreferrer">
+            <p class="mono-label">Ask your own</p>
+            <div class="trace-ask-row">
+              <label><span class="sr-only">Drug</span><input name="drug" placeholder="A drug, e.g. Metformin" required autocomplete="off" spellcheck="false"></label>
+              <span class="trace-ask-x" aria-hidden="true">×</span>
+              <label><span class="sr-only">Condition</span><input name="condition" placeholder="A condition, e.g. Parkinson’s" required autocomplete="off" spellcheck="false"></label>
+              <button class="btn btn-accent btn-sm" type="submit"><span>Trace it live</span><span class="btn-icon" aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <p class="trace-foot"><span class="trace-source">Snapshot from TrialTrace, using ClinicalTrials.gov registry data of 4 Dec 2026.</span> <a class="trace-open" href="https://trial-trace.vercel.app/search?drug=Simvastatin&amp;condition=Multiple+Sclerosis" target="_blank" rel="noopener noreferrer">Open the full search ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · DISCOVERY GALAXY ============ -->
+    <section class="chapter branch" id="galaxy" data-station="5" data-title="Discovery Galaxy" data-accent="#f3c66b" style="--accent:var(--gold)" aria-labelledby="dg-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">05</span><span>Research explorer</span><span>Alzheimer’s</span></p>
+        <h2 class="branch-title" id="dg-title">Discovery <em>Galaxy</em></h2>
+        <p class="lede">A 3D map of Alzheimer’s research. Pick a gene and follow it to its protein, the pathways it joins and the studies behind every link.</p>
+        <a class="badge-link" href="https://hub.xerj.org/corpus/enerep--discover-galaxy" target="_blank" rel="noopener noreferrer"><span class="badge-star" aria-hidden="true">✦</span><span><small>Open-source recognition</small><strong>Selected for XERJ Corpus Hub</strong></span><span aria-hidden="true">↗</span></a>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://discover-galaxy-web.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Explore the galaxy</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Enerep/discover-galaxy" target="_blank" rel="noopener noreferrer"><span>Source</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="branch-play panel panel--wide">
+        <header class="panel-head"><p class="panel-kicker">Try it · The real graph</p><h3 class="panel-title">Follow <em>the evidence.</em></h3><p class="panel-note">All 53 entities and 59 sourced claims from Discovery Galaxy. Drag to spin, pick any star to read what connects it, or trace the path between two of them.</p></header>
+        <div class="toy toy-galaxy" data-toy="galaxy">
+          <div class="galaxy-stage">
+            <canvas class="galaxy-canvas" role="img" aria-label="A rotating 3D graph of genes, proteins, pathways, diseases and papers"></canvas>
+            <div class="galaxy-legend" role="group" aria-label="Show entity types"></div>
+          </div>
+          <aside class="galaxy-panel" aria-live="polite">
+            <p class="galaxy-type">Gene</p>
+            <h4 class="galaxy-name">APOE</h4>
+            <ol class="galaxy-claims"></ol>
+            <div class="galaxy-pickers">
+              <label class="galaxy-search"><span class="mono-label">Jump to</span><select data-jump></select></label>
+              <label class="galaxy-search"><span class="mono-label">Trace a path to</span><select data-path><option value="">Pick an entity…</option></select></label>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · PROOFPATCH ============ -->
+    <section class="chapter branch" id="proofpatch" data-station="6" data-title="ProofPatch" data-accent="#78f0c8" style="--accent:var(--mint)" aria-labelledby="pp-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">06</span><span>Developer tool</span><span>Local-first</span></p>
+        <h2 class="branch-title" id="pp-title">Proof<em>Patch</em></h2>
+        <p class="lede"><strong>Don’t trust the agent. Test the result.</strong> After Claude Code, Codex or Cursor says it’s done, ProofPatch runs your project’s checks and browser scenarios, then saves the evidence in one readable report.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="https://github.com/Enerep/PROOFPATCH" target="_blank" rel="noopener noreferrer"><span>Discover ProofPatch</span><span class="btn-icon" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="branch-play panel">
+        <header class="panel-head"><p class="panel-kicker">Try it · Type a command</p><h3 class="panel-title">A terminal <em>that talks back.</em></h3><p class="panel-note">Run <code>proofpatch verify</code> for an illustrative run, or type <code>help</code> to see what else it knows. Nothing runs on your machine.</p></header>
+        <div class="toy toy-term" data-toy="terminal">
+          <div class="term-top"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>bat@batbranch — proofpatch</span><span aria-hidden="true">⌥</span></div>
+          <div class="term-screen" role="log" aria-live="polite" tabindex="0"></div>
+          <form class="term-form" autocomplete="off"><label class="term-line"><span class="term-prompt" aria-hidden="true">~ ❯</span><input class="term-input" name="command" aria-label="Type a command" spellcheck="false" autocapitalize="off" enterkeyhint="go"></label></form>
+          <div class="term-chips" aria-label="Suggested commands"><button class="chip" type="button" data-cmd="proofpatch verify">proofpatch verify</button><button class="chip" type="button" data-cmd="help">help</button><button class="chip" type="button" data-cmd="ls projects">ls projects</button><button class="chip" type="button" data-cmd="whoami">whoami</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · LIGHT LAB ============ -->
+    <section class="chapter branch" id="light-lab" data-station="7" data-title="Light Lab" data-accent="#f5b8ff" style="--accent:var(--prism)" aria-labelledby="ll-title">
+      <div class="branch-intro">
+        <p class="kicker"><span class="kicker-no">07</span><span>Made for this site</span><span>Glass studio</span></p>
+        <h2 class="branch-title" id="ll-title">Light <em>Lab.</em></h2>
+        <p class="lede">Shape a glass sculpture and watch it split the light. Keep the print, or send someone a link to your exact settings.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="light-lab/" data-lab-link><span>Open Light Lab</span><span class="btn-icon" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="branch-play panel">
+        <header class="panel-head"><p class="panel-kicker">Try it · Ray-traced in your browser</p><h3 class="panel-title">Bend <em>the light.</em></h3><p class="panel-note">Pick a form and a light, then drag the sculpture. The studio opens with your exact settings.</p></header>
+        <div class="toy toy-lab" data-toy="lightlab">
+          <div class="lab-stage"><img class="lab-still" src="assets/light-lab-ember.webp" width="800" height="600" alt="A glass knot splitting amber light into rainbows" loading="lazy"><canvas class="lab-canvas" aria-hidden="true"></canvas></div>
+          <div class="lab-controls">
+            <div class="lab-group"><p class="mono-label" id="lab-form-label">Form</p><div class="segmented" role="radiogroup" aria-labelledby="lab-form-label"><button type="button" role="radio" aria-checked="false" data-form="ribbon">Ribbon</button><button type="button" role="radio" aria-checked="true" data-form="knot">Knot</button><button type="button" role="radio" aria-checked="false" data-form="strata">Strata</button></div></div>
+            <div class="lab-group"><p class="mono-label" id="lab-light-label">Light</p><div class="swatches" role="radiogroup" aria-labelledby="lab-light-label"><button type="button" role="radio" aria-checked="false" data-light="violet" style="--a:#b78cfb;--b:#64b8fc" aria-label="Violet"></button><button type="button" role="radio" aria-checked="false" data-light="ice" style="--a:#61cce9;--b:#9ba5ff" aria-label="Ice"></button><button type="button" role="radio" aria-checked="true" data-light="ember" style="--a:#ff8a52;--b:#fb489b" aria-label="Ember"></button><button type="button" role="radio" aria-checked="false" data-light="lime" style="--a:#b7ef6d;--b:#73e5ae" aria-label="Lime"></button></div></div>
+            <div class="lab-group"><p class="mono-label">Your recipe</p><p class="lab-recipe" data-lab-recipe>Knot · ember · turned −18° · tilted 17°</p></div>
+            <a class="btn btn-accent btn-sm" href="light-lab/?form=knot&amp;light=ember" data-lab-open><span>Open with these settings</span><span class="btn-icon" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · HONORS ============ -->
+    <section class="chapter leaf" id="honors" data-station="8" data-title="Honors" data-accent="#ffd27a" style="--accent:var(--gold)" aria-labelledby="honors-title">
+      <div class="leaf-head">
+        <p class="kicker"><span class="kicker-no">08</span><span>Honors &amp; learning</span></p>
+        <h2 class="leaf-title" id="honors-title">Trophies, <em>made of glass.</em></h2>
+        <p class="lede">Tilt a card to catch the light.</p>
+      </div>
+      <div class="holo-grid">
+        <article class="holo" data-holo style="--h1:#ffd27a;--h2:#ff8ad8">
+          <div class="holo-face">
+            <p class="holo-label">The foundation</p>
+            <p class="holo-big">Summa <em>cum laude.</em></p>
+            <p class="holo-text">Graduated with highest honors.</p>
+          </div>
+        </article>
+        <article class="holo" data-holo style="--h1:#8fd3ff;--h2:#b69cff">
+          <div class="holo-face">
+            <p class="holo-label">The app contest</p>
+            <p class="holo-big">2nd <em>place.</em></p>
+            <p class="holo-text">DiceDecide · UNM / CNM university app contest, 2023.</p>
+            <p class="holo-links"><a href="https://appcontest.unm.edu/spring-2023-contest/fall-2023-contest-winners.html" target="_blank" rel="noopener noreferrer">The award ↗</a><a href="https://github.com/Enerep/App-Contest" target="_blank" rel="noopener noreferrer">DiceDecide ↗</a></p>
+          </div>
+        </article>
+        <article class="holo" data-holo style="--h1:#cdef6f;--h2:#78f0c8">
+          <div class="holo-face">
+            <p class="holo-label">The hackathon</p>
+            <p class="holo-big">Top <em>8.</em></p>
+            <p class="holo-text">.Human · university hackathon. From an idea to a live demo.</p>
+            <p class="holo-links"><a href="https://dothuman.netlify.app" target="_blank" rel="noopener noreferrer">.Human ↗</a></p>
+          </div>
+        </article>
+        <article class="holo holo--deck" data-holo style="--h1:#ff8a57;--h2:#ffd27a">
+          <div class="holo-face">
+            <p class="holo-label">Still learning</p>
+            <p class="holo-big">40+ <em>certifications.</em></p>
+            <p class="holo-text">A few rabbit holes. A lot of follow-through.</p>
+            <p class="holo-links"><a href="https://enerep.github.io/BatCertificate/" target="_blank" rel="noopener noreferrer">Browse all ↗</a></p>
+          </div>
+        </article>
+      </div>
+      <div class="deck-wrap">
+        <div class="deck-copy">
+          <h3 class="deck-title">Flick through <em>a few.</em></h3>
+          <p>Drag the top certificate away, or use the arrow keys. Click one to see it full size.</p>
+          <p class="deck-count" aria-live="polite">1 of 5 · Machine Learning, Stanford Online</p>
+        </div>
+        <div class="deck" data-toy="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Certificates">
+          <figure class="deck-card" data-title="Machine Learning · Stanford Online via Coursera · 2020"><img src="assets/certs/cert-1.jpg" alt="Stanford Online course certificate in Machine Learning, February 2020" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card" data-title="Google IT Automation with Python · Coursera · 2020"><img src="assets/certs/cert-2.jpg" alt="Google IT Automation with Python professional certificate, November 2020" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card" data-title="Google IT Support · Coursera · 2020"><img src="assets/certs/cert-3.jpg" alt="Google IT Support professional certificate, December 2020" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card" data-title="Java (Basic) · HackerRank · 2020"><img src="assets/certs/cert-4.jpg" alt="HackerRank certificate for Java (Basic), September 2020" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card" data-title="Data Science · Sololearn · 2020"><img src="assets/certs/cert-5.jpg" alt="Sololearn course certificate in Data Science, August 2020" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <nav class="doors" aria-label="Writing and experiments">
+        <a class="door" href="https://ai-acceleration-cyan.vercel.app" target="_blank" rel="noopener noreferrer"><span class="door-no">Essay</span><span class="door-title">A case for <em>AI acceleration.</em></span><span class="door-text">How I think about what comes next.</span><span class="door-arrow" aria-hidden="true">↗</span></a>
+        <a class="door" href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer"><span class="door-no">GitHub</span><span class="door-title">The rest of <em>the experiments.</em></span><span class="door-text">The useful, the unusual and the work in progress.</span><span class="door-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </section>
+
+    <!-- ============ 09 · PURSUITS ============ -->
+    <section class="chapter leaf" id="pursuits" data-station="9" data-title="Markets" data-accent="#7ef0a0" style="--accent:var(--green)" aria-labelledby="pursuits-title">
+      <div class="leaf-head">
+        <p class="kicker"><span class="kicker-no">09</span><span>Other pursuits</span></p>
+        <h2 class="leaf-title" id="pursuits-title">Markets <em>&amp; audiences.</em></h2>
+        <p class="lede">I trade options, with QQQ as my go-to instrument, and I’ve grown an Instagram audience past 50,000.</p>
+      </div>
+      <div class="pursuit-grid">
+        <div class="panel panel--flush">
+          <header class="panel-head"><p class="panel-kicker">Try it · Payoff at expiry</p><h3 class="panel-title">See the shape <em>of a trade.</em></h3><p class="panel-note">Choose a strategy, then drag the strike lines. The curve shows profit or loss at expiry for one contract on a made-up price. It’s a picture of risk, not advice.</p></header>
+          <div class="toy toy-options" data-toy="options">
+            <div class="segmented options-strats" role="radiogroup" aria-label="Strategy"></div>
+            <div class="options-chart"><svg class="options-svg" role="img" aria-label="Profit and loss at expiry"></svg></div>
+            <div class="options-controls"></div>
+            <dl class="options-readout"></dl>
+          </div>
+          <p class="toy-foot"><a href="https://github.com/Enerep/multimodality-API_stock_trading" target="_blank" rel="noopener noreferrer">My experiment where markets meet vision and language models ↗</a></p>
+        </div>
+        <article class="audience" aria-label="An Instagram audience of more than 50,000">
+          <p class="panel-kicker">Marketing &amp; growth</p>
+          <p class="audience-number"><span data-count-to="50000">50,000</span><em>+</em></p>
+          <p class="audience-label">Instagram audience</p>
+          <p class="audience-text">Creative thinking and distribution, plus selected marketing projects, including ENE.</p>
+          <div class="audience-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 10 · ABOUT ============ -->
+    <section class="chapter leaf" id="about" data-station="10" data-title="About Bat" data-accent="#ffb38a" style="--accent:var(--peach)" aria-labelledby="about-title">
+      <div class="leaf-head">
+        <p class="kicker"><span class="kicker-no">10</span><span>Away from the screen</span></p>
+        <h2 class="leaf-title about-title" id="about-title">Hi, I’m <span class="nowrap">Bat-Ochir.</span><br>Call me <em>Bat.</em></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="about-big">I’d like to live in Southeast Asia one day. RoamRep’s first two cities are a start.</p>
+          <ul class="hobbies" aria-label="Things I do">
+            <li style="--d:0"><span class="hobby-glyph" aria-hidden="true">♞</span>Chess</li>
+            <li style="--d:1"><span class="hobby-glyph" aria-hidden="true">◍</span>Basketball</li>
+            <li style="--d:2"><span class="hobby-glyph" aria-hidden="true">◒</span>Volleyball</li>
+            <li style="--d:3"><span class="hobby-glyph" aria-hidden="true">✺</span>Hip hop choreography</li>
+            <li style="--d:4"><span class="hobby-glyph" aria-hidden="true">✎</span>Four languages</li>
+          </ul>
+          <a class="text-link" href="mailto:batcontact.help@gmail.com?subject=R%C3%A9sum%C3%A9%20request">The résumé, on request <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="panel panel--flush chess-panel">
+          <header class="panel-head"><p class="panel-kicker">Try it · White to move</p><h3 class="panel-title">Mate <em>in two.</em></h3><p class="panel-note">A classic smothered mate. Click or drag a white piece. Stuck? Ask for a hint.</p></header>
+          <div class="toy toy-chess" data-toy="chess">
+            <div class="chess-board" role="grid" aria-label="Chess board"></div>
+            <div class="chess-bar"><p class="chess-status" aria-live="polite">White to move. Find mate in two.</p><div class="chess-buttons"><button class="chip" type="button" data-chess="hint">Hint</button><button class="chip" type="button" data-chess="reset">Reset</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · CONTACT ============ -->
+    <section class="chapter finale" id="contact" data-station="11" data-title="Contact" data-accent="#ffffff" aria-labelledby="contact-title">
+      <p class="kicker"><span class="kicker-no">11</span><span>Look what grew</span></p>
+      <h2 class="finale-title" id="contact-title">Let’s grow <em>something.</em></h2>
+      <p class="finale-lede">A product, a launch page, a 3D map, or a strange idea that needs a first branch. I read every email.</p>
+      <div class="finale-mail">
+        <a class="mail" id="email" href="mailto:batcontact.help@gmail.com">batcontact.help@gmail.com</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy-email><span data-copy-label>Copy</span></button>
+      </div>
+      <nav class="finale-links" aria-label="Elsewhere">
+        <a href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/bat-art/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://www.intellectgrid.si/#contact" target="_blank" rel="noopener noreferrer">Hire the studio ↗</a>
+        <a href="#home">Back to the seed ↑</a>
+      </nav>
+      <footer class="colophon">
+        <p>BatBranch is hand-built: WebGL 2, no frameworks, no trackers.</p>
+        <p class="colophon-live" aria-live="off"><span data-fps>—</span> fps · <span data-weight>—</span> transferred so far</p>
+      </footer>
     </section>
   </main>
-  <footer class="contact-strip section" id="contact" tabindex="-1" aria-labelledby="contact-heading">
-    <div class="contact-address">
-      <h2 id="contact-heading">Get in touch</h2>
-      <div class="address-line">
-        <a id="email-address" href="mailto:batcontact.help@gmail.com">batcontact.help@gmail.com</a>
-        <button class="glass glass-button" id="copy-email" type="button" hidden>Copy email</button>
+
+  <!-- ============ SKIM ============ -->
+  <dialog class="skim" id="skim" aria-labelledby="skim-title">
+    <div class="skim-inner">
+      <header class="skim-head">
+        <div>
+          <p class="panel-kicker">The 30-second version</p>
+          <h2 id="skim-title">Bat-Ochir <em>— founder &amp; builder.</em></h2>
+          <p class="skim-lede">I start things and grow them: a city-guide company, an interactive web studio, a 3D-map product and open-source research tools.</p>
+        </div>
+        <div class="skim-head-actions">
+          <a class="btn btn-primary btn-sm" href="mailto:batcontact.help@gmail.com"><span>Email me</span></a>
+          <button class="btn btn-ghost btn-sm" type="button" data-view="explore"><span>Back to the branch</span></button>
+        </div>
+      </header>
+      <div class="skim-grid">
+        <section class="skim-block skim-block--wide" aria-labelledby="skim-ventures">
+          <h3 id="skim-ventures">Ventures</h3>
+          <ul class="skim-list">
+            <li style="--c:var(--lime)"><a href="https://www.roamrep.com" target="_blank" rel="noopener noreferrer"><strong>RoamRep</strong><span>Founder. Sourced city guides, live in Bali and Bangkok.</span></a></li>
+            <li style="--c:var(--ember)"><a href="https://www.intellectgrid.si/" target="_blank" rel="noopener noreferrer"><strong>IntellectGrid</strong><span>Interactive web studio: launch pages, product stories, WebGL.</span></a></li>
+            <li style="--c:var(--glacier)"><a href="https://www.worldlayer.si/" target="_blank" rel="noopener noreferrer"><strong>WorldLayer</strong><span>3D trek maps for tour operators. 38 KB, zero dependencies.</span></a></li>
+          </ul>
+        </section>
+        <section class="skim-block skim-block--wide" aria-labelledby="skim-projects">
+          <h3 id="skim-projects">Projects</h3>
+          <ul class="skim-list">
+            <li style="--c:var(--lilac)"><a href="https://trial-trace.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>TrialTrace</strong><span>Traces drug × disease questions through trial registries.</span></a></li>
+            <li style="--c:var(--gold)"><a href="https://discover-galaxy-web.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Discovery Galaxy</strong><span>3D Alzheimer’s evidence map. Selected for XERJ Corpus Hub.</span></a></li>
+            <li style="--c:var(--mint)"><a href="https://github.com/Enerep/PROOFPATCH" target="_blank" rel="noopener noreferrer"><strong>ProofPatch</strong><span>Runs checks and browser scenarios, keeps the evidence.</span></a></li>
+            <li style="--c:var(--prism)"><a href="light-lab/"><strong>Light Lab</strong><span>A browser glass studio with shareable prints.</span></a></li>
+          </ul>
+        </section>
+        <section class="skim-block" aria-labelledby="skim-honors">
+          <h3 id="skim-honors">Honors</h3>
+          <ul class="skim-plain">
+            <li>Summa cum laude</li>
+            <li>2nd place, UNM / CNM app contest, 2023</li>
+            <li>Top 8, .Human university hackathon</li>
+            <li>40+ certifications, including Stanford ML</li>
+          </ul>
+        </section>
+        <section class="skim-block" aria-labelledby="skim-also">
+          <h3 id="skim-also">Also</h3>
+          <ul class="skim-plain">
+            <li>Options trader (QQQ)</li>
+            <li>50K+ Instagram audience</li>
+            <li>Chess, basketball, volleyball, hip hop</li>
+            <li>Four languages</li>
+          </ul>
+        </section>
+        <section class="skim-block" aria-labelledby="skim-contact">
+          <h3 id="skim-contact">Reach me</h3>
+          <ul class="skim-plain">
+            <li><a href="mailto:batcontact.help@gmail.com">batcontact.help@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/bat-art/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li>Résumé on request</li>
+          </ul>
+        </section>
       </div>
-      <span id="copy-status" role="status"></span>
+      <p class="skim-foot">Share this view: <button class="link-btn" type="button" data-copy-skim>batbranch.com/#skim</button></p>
     </div>
-    <nav class="footer-links" aria-label="More ways to connect">
-      <a href="https://github.com/Enerep" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/bat-art/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="#home">Back to top</a>
-    </nav>
-  </footer>
-  <dialog class="index-dialog" id="index-dialog" aria-labelledby="index-title">
-    <div class="dialog-heading"><h2 id="index-title">Work index</h2><button class="close-button" type="button" data-close-dialog="index-dialog" aria-label="Close index">×</button></div>
-    <nav class="index-list" aria-label="Portfolio sections">
-      <a href="#trialtrace">TrialTrace <em>Clinical research</em></a>
-      <a href="#roamrep">RoamRep <em>Restaurant discovery</em></a>
-      <a href="#highlights">Honors &amp; learning</a>
-      <a href="#worldlayer">WorldLayer &amp; IntellectGrid <em>Interactive worlds</em></a>
-      <a href="light-lab/">Light Lab <em>Make a glass sculpture</em></a>
-      <a href="#discovery">Discovery Galaxy <em>Research explorer</em></a>
-      <a href="#proofpatch">ProofPatch <em>Developer tool</em></a>
-      <a href="#pursuits">Markets &amp; marketing</a>
-      <a href="#about">About Bat</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </dialog>
+
+  <!-- ============ PALETTE ============ -->
+  <dialog class="palette" id="palette" aria-label="Jump anywhere">
+    <div class="palette-box">
+      <label class="palette-field"><span class="palette-glyph" aria-hidden="true">⌕</span><input class="palette-input" type="text" placeholder="Jump to a project, open a link, or try “bat”…" aria-label="Search commands" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>esc</kbd></label>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+      <p class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>⌘K</kbd> toggle</span></p>
+    </div>
+  </dialog>
+
+  <div class="bat" aria-hidden="true">
+    <svg viewBox="0 0 64 32" class="bat-svg">
+      <path class="bat-wing bat-wing--l" d="M30 15 C24 8 14 6 4 9 C9 11 10 14 8 18 C12 16 15 18 16 21 C19 18 23 19 26 21 C27 18 29 17 30 17Z"/>
+      <path class="bat-wing bat-wing--r" d="M34 15 C40 8 50 6 60 9 C55 11 54 14 56 18 C52 16 49 18 48 21 C45 18 41 19 38 21 C37 18 35 17 34 17Z"/>
+      <path class="bat-body" d="M32 10 L29.6 7.2 L30.2 11.4 C28.6 13 28.6 18 32 22 C35.4 18 35.4 13 33.8 11.4 L34.4 7.2Z"/>
+      <circle class="bat-eye" cx="30.9" cy="13.2" r=".7"/><circle class="bat-eye" cx="33.1" cy="13.2" r=".7"/>
+    </svg>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="lightbox" hidden><img alt=""><button class="icon-btn lightbox-close" type="button" aria-label="Close">×</button></div>
 </body>
 </html>

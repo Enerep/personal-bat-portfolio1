@@ -1,44 +1,52 @@
 # BatBranch — Bat-Ochir’s portfolio
 
-This is a normal, public-facing personal portfolio website, hosted on **Vercel**. It uses static HTML, CSS, and vanilla JavaScript, with a procedural WebGL background. There is no build step, backend, database, login, or API key requirement.
+A public personal portfolio at [batbranch.com](https://www.batbranch.com/), hosted on Vercel. Static HTML, CSS and vanilla JavaScript modules: no build step, no frameworks, no backend, no trackers.
 
-## Source of truth (SOT)
+The page is a glass branch you grow by scrolling. The hero is the glass “b.” mark; each project is a branch tip on a hand-written WebGL 2 tree, and every project has something to play with right on the page.
 
-- **Authoritative source:** this repository, [Enerep/personal-bat-portfolio1](https://github.com/Enerep/personal-bat-portfolio1), on its existing `master` branch.
-- **Production site:** [BatBranch](https://www.batbranch.com/), hosted on the existing Vercel project.
+## Source of truth
+
+- **Repository:** [Enerep/personal-bat-portfolio1](https://github.com/Enerep/personal-bat-portfolio1), `master` branch.
+- **Production:** the existing Vercel project serving [batbranch.com](https://www.batbranch.com/). Pushing `master` deploys it.
 
 ## Run locally
-
-From this directory:
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open [the portfolio](http://127.0.0.1:4173/) or [Light Lab](http://127.0.0.1:4173/light-lab/).
+Then open [the portfolio](http://127.0.0.1:4173/) or [Light Lab](http://127.0.0.1:4173/light-lab/).
 
-## Website files
+## Files
 
-- `index.html`: portfolio content, the project index, the TrialTrace example, and direct contact links.
-- `style.css`: responsive layouts, typography, and motion treatments.
-- `script.js`: native-scroll integration, motion preferences, navigation, and interactive previews.
-- `assets/work.css` styles the project selector, the TrialTrace dossier, and the compact contact footer.
-- `assets/glass.css` and `assets/glass.js` provide the shared glass navigation and controls.
-- `light-lab/` is the standalone glass studio. Its renderer traces light through each form and uses Canvas 2D when WebGL is unavailable.
-- `assets/achievements.css`: prismatic achievement and exploration-link typography with subtle shimmer.
-- `assets/wayfinding.css`: honors, learning, and additional experiments.
-- `assets/recognition.css`: the linked XERJ Corpus Hub selection credit for Discovery Galaxy.
-- `assets/domain-worlds.css`: the paired WorldLayer and IntellectGrid experiment links and previews.
-- `world.js`: procedural WebGL landscape. Rendering stops after inputs settle, with a lower resolution budget for smaller devices.
-- `assets/`: vector project artwork, favicon, and social preview.
-- `certificates/`: personal certificate images retained from the earlier portfolio.
+- `index.html` — all content: hero, eleven chapters, the Skim view (`#skim`) and the ⌘K palette.
+- `styles/site.css` — design tokens, layout, chapters, panels, Skim, palette, bat.
+- `styles/toys.css` — the interactive pieces, honors, pursuits and about.
+- `js/main.js` — orchestration: scroll → camera stations, chapter readout, branch map, Explore/Skim views, lazy toy loading, motion preferences.
+- `js/world/` — the WebGL 2 scene. `tree.js` builds the glass seed, trunk, branches and camera stations; `world.js` renders it (glass shading, glow sprites, bloom, adaptive quality, context-loss handling); `math.js` holds the vector and matrix helpers.
+- `js/ui/palette.js` — ⌘K / Ctrl K / `/` command palette. `js/ui/bat.js` — the bat that follows the cursor and the “catch the bat” game.
+- `js/toys/` — one module per toy, each loaded when it scrolls into view:
+  - `roamrep.js` live local time, sky and picks for Bali and Bangkok, with a time scrubber
+  - `signal.js` the IntellectGrid Signal Field study (needles on springs)
+  - `embed.js` the live WorldLayer Everest embed, loaded on request
+  - `trialtrace.js` six saved TrialTrace searches drawn as a trial timeline
+  - `galaxy.js` the Discovery Galaxy graph as a rotating 3D force layout
+  - `terminal.js` a ProofPatch terminal with an illustrative `verify` run
+  - `lightlab.js` the Light Lab shader, inline (reuses `light-lab/renderer.js`)
+  - `deck.js` the certificate stack; `holo.js` the tilting honor cards
+  - `options.js` option payoff curves (Black–Scholes premiums); `chess.js` a mate-in-two puzzle
+- `data/trialtrace.json` — snapshot of six TrialTrace searches (ClinicalTrials.gov registry data of 4 Dec 2026).
+- `data/galaxy.json` — the Discovery Galaxy entities and sourced claims (snapshot of 7 Dec 2026).
+- `assets/shots/` — screenshots of IntellectGrid and WorldLayer. `assets/certs/` — five certificate images for the deck.
+- `404.html` — the not-found page; Vercel serves it for any unknown path.
+- `light-lab/` — the standalone glass studio, with `assets/glass.css` and `assets/glass.js`.
+- `certificates/` — original certificate images kept from the earlier portfolio.
 
-TrialTrace leads with a dated example from the [simvastatin and multiple sclerosis search](https://trial-trace.vercel.app/search?drug=Simvastatin&condition=Multiple+Sclerosis). Expanding it highlights one of the eleven trials and links to [the withdrawn study](https://clinicaltrials.gov/study/NCT00429442). The portfolio serves this snapshot locally. The full search opens the live app.
+## Accessibility and fallbacks
 
-Drag the cover sculpture, move the slider with the arrow keys, or hover or focus a featured link to preview a project. Each link jumps directly to its section. With motion paused, the slider selects stills. The bat in the signature flies on a deliberate scene change when motion is enabled. RoamRep follows TrialTrace, ahead of WorldLayer and IntellectGrid, Discovery Galaxy, and ProofPatch. The two domain previews were captured on November 5, 2026. ProofPatch plays an illustrative verification sequence.
+- Respects `prefers-reduced-motion`; the pause button freezes the scene for everyone else.
+- Without WebGL the page keeps a static gradient backdrop and every chapter, toy and link still works.
+- Everything is reachable by keyboard: the palette, the chapter map, the timeline (arrow keys), the galaxy (arrow keys, the entity picker or the path finder), the chess board, the strike handles and the certificate deck.
+- The Skim view (`/#skim`) is the 30-second, recruiter-friendly version of the page.
 
-Discovery Galaxy's XERJ recognition links to its source listing, which showed selection and licence clearance when checked on October 28, 2026.
-
-In Light Lab, choose a form and a light palette, drag or use the arrow keys to rotate the sculpture, and adjust refraction and spectrum. Copy link stores the settings in the URL. Save PNG exports the artwork at 1600 × 1200 pixels. The studio runs in the browser.
-
-The website respects the device's reduced-motion preference and provides a pause control. Content remains available without WebGL. Typography has system fallbacks if Google Fonts cannot load.
+Old links (`#selected-work`, `#discovery`, `#highlights`, `#light-lab-feature`) redirect to the matching new chapters.
