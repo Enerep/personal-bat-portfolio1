@@ -26,7 +26,7 @@ Then open [the portfolio](http://127.0.0.1:4173/) or [Light Lab](http://127.0.0.
 - `js/world/` — the WebGL 2 scene. `tree.js` builds the glass seed, trunk, branches and camera stations; `world.js` renders it (glass shading, glow sprites, bloom, adaptive quality, context-loss handling); `math.js` holds the vector and matrix helpers.
 - `js/ui/palette.js` — ⌘K / Ctrl K / `/` command palette. `js/ui/bat.js` — the bat that follows the cursor and the “catch the bat” game.
 - `js/toys/` — one module per toy, each loaded when it scrolls into view:
-  - `roamrep.js` live local time, sky and picks for Bali and Bangkok, with a time scrubber
+  - `roamrep.js` the RoamRep waterfront: tap a place and its website opens on a phone, lit its own way; name your own place for its own address and light. `roamrep-wharf.js` draws the night quay on a 2D canvas, `roamrep-light.js` the WebGL 2 light behind each website
   - `signal.js` the IntellectGrid Signal Field study (needles on springs)
   - `embed.js` the live WorldLayer Everest embed, loaded on request
   - `trialtrace.js` six saved TrialTrace searches drawn as a trial timeline

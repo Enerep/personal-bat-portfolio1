@@ -1,6 +1,6 @@
 // ⌘K: jump to any chapter, open any project, or poke at a few hidden things.
 const external = [
-  {title: 'RoamRep', text: 'roamrep.com · city guides', href: 'https://www.roamrep.com', c: 'var(--lime)', icon: '↗', keys: 'bali bangkok food restaurant guide'},
+  {title: 'RoamRep', text: 'roamrep.com · websites for places', href: 'https://www.roamrep.com', c: 'var(--lime)', icon: '↗', keys: 'restaurant cafe bar villa hotel website food bali bangkok guide'},
   {title: 'IntellectGrid', text: 'intellectgrid.si · start a project', href: 'https://www.intellectgrid.si/', c: 'var(--ember)', icon: '↗', keys: 'studio hire agency web design'},
   {title: 'WorldLayer', text: 'worldlayer.si · 3D trek maps', href: 'https://www.worldlayer.si/', c: 'var(--glacier)', icon: '↗', keys: 'map everest trek terrain'},
   {title: 'TrialTrace', text: 'trial-trace.vercel.app', href: 'https://trial-trace.vercel.app/', c: 'var(--lilac)', icon: '↗', keys: 'clinical trials drug evidence'},

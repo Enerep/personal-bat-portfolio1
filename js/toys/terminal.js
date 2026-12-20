@@ -1,7 +1,7 @@
 // A terminal that talks back. `proofpatch verify` replays an illustrative run
 // in ProofPatch's real output format; nothing executes on your machine.
 const PROJECTS = [
-  {key: 'roamrep', name: 'RoamRep', text: 'city guides · Bali, Bangkok', href: 'https://www.roamrep.com', c: 'lime'},
+  {key: 'roamrep', name: 'RoamRep', text: 'websites for places', href: 'https://www.roamrep.com', c: 'lime'},
   {key: 'intellectgrid', name: 'IntellectGrid', text: 'interactive web studio', href: 'https://www.intellectgrid.si/', c: 'ember'},
   {key: 'worldlayer', name: 'WorldLayer', text: '3D trek maps', href: 'https://www.worldlayer.si/', c: 'glacier'},
   {key: 'trialtrace', name: 'TrialTrace', text: 'clinical-trial evidence', href: 'https://trial-trace.vercel.app/', c: 'lilac'},

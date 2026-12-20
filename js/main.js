@@ -324,6 +324,14 @@ const toyObserver = new IntersectionObserver(entries => entries.forEach(async en
   catch (error) { console.warn(`Toy "${entry.target.dataset.toy}" could not start.`, error); }
 }), {rootMargin: '900px 0px'});
 $$('[data-toy]').forEach(el => toyObserver.observe(el));
+// "Name your place" in the RoamRep intro: scroll to the waterfront and focus the name field.
+$$('[data-roam-name]').forEach(btn => btn.addEventListener('click', () => {
+  const toy = $('[data-toy="roamrep"]');
+  if (!toy) return;
+  toy.closest('.branch-play')?.scrollIntoView({behavior: motion.reduced ? 'auto' : 'smooth', block: 'center'});
+  toy.dataset.wantName = '1';
+  toy.dispatchEvent(new Event('roam:name'));
+}));
 import('./toys/holo.js').then(m => m.default($$('[data-holo]'), ctx)).catch(() => {});
 
 // ------------------------------------------------------------ Palette & bat
