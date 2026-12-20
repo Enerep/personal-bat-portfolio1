@@ -22,8 +22,10 @@ Then open [the portfolio](http://127.0.0.1:4173/) or [Light Lab](http://127.0.0.
 - `index.html` — all content: hero, eleven chapters, the Skim view (`#skim`) and the ⌘K palette.
 - `styles/site.css` — design tokens, layout, chapters, panels, Skim, palette, bat.
 - `styles/toys.css` — the interactive pieces, honors, pursuits and about.
+- `styles/phone.css` — Bat’s phone. Loaded on first pick-up. Inside the screen every size is in `--u`, 1/430 of the screen’s width, so the phone scales as one piece.
 - `js/main.js` — orchestration: scroll → camera stations, chapter readout, branch map, Explore/Skim views, lazy toy loading, motion preferences.
 - `js/world/` — the WebGL 2 scene. `tree.js` builds the glass seed, trunk, branches and camera stations; `world.js` renders it (glass shading, glow sprites, bloom, adaptive quality, context-loss handling); `math.js` holds the vector and matrix helpers.
+- `js/phone/` — Bat’s phone, a toy phone you pick up from the About chapter or ⌘K. `phone.js` is the device: lock screen, home screen, apps that grow out of their icons, the bar gesture (flick for home, hold for the app switcher), controls and the island. `apps.js` holds the apps (Messages with pre-written answers, Photos, Maps with the WorldLayer embed, Notes, Clock, Settings that change the real site), `camera.js` shoots Light Lab’s glass, `markets.js` is a practice payoff chart with no real money. On a phone it fills the screen.
 - `js/ui/palette.js` — ⌘K / Ctrl K / `/` command palette. `js/ui/bat.js` — the bat that follows the cursor and the “catch the bat” game.
 - `js/toys/` — one module per toy, each loaded when it scrolls into view:
   - `roamrep.js` the RoamRep waterfront: tap a place and its website opens on a phone, lit its own way; name your own place for its own address and light. `roamrep-wharf.js` draws the night quay on a 2D canvas, `roamrep-light.js` the WebGL 2 light behind each website

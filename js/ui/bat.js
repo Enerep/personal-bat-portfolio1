@@ -139,5 +139,5 @@ export function createBat({ctx, chapters}) {
   });
 
   setTimeout(schedule, 2400);
-  return {setChapter(c) { chapter = c; schedule(); }, startGame, toggle, swarm};
+  return {setChapter(c) { chapter = c; schedule(); }, startGame, toggle, swarm, isHidden: () => hidden};
 }

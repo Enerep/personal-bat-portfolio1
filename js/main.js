@@ -343,10 +343,32 @@ const palette = createPalette({chapters, ctx, actions: {
   catchBat: () => bat?.startGame(),
   shooBat: () => bat?.toggle(),
   swarm: () => bat?.swarm(),
-  copyEmail: () => copy('batcontact.help@gmail.com', 'Email copied. Talk soon.')
+  copyEmail: () => copy('batcontact.help@gmail.com', 'Email copied. Talk soon.'),
+  phone: () => openPhone()
 }});
 $$('[data-open-palette]').forEach(b => b.addEventListener('click', () => palette.open()));
 bat = createBat({ctx, chapters});
+
+// ------------------------------------------------------------- The phone
+// A toy phone with a few working apps. Its code and styles load on first pick-up.
+const phoneActions = {
+  goTo,
+  isPaused: () => motion.paused,
+  motion: () => motionButton.click(),
+  batVisible: () => !!bat && !bat.isHidden(),
+  bat: () => bat?.toggle(),
+  swarm: () => bat?.swarm(),
+  skim: () => setView('skim'),
+  palette: () => palette.open(),
+  copyEmail: () => copy('batcontact.help@gmail.com', 'Email copied. Talk soon.'),
+  mail: () => { location.href = 'mailto:batcontact.help@gmail.com'; }
+};
+let phoneModule = null;
+function openPhone(opener) {
+  phoneModule ||= import('./phone/phone.js');
+  phoneModule.then(m => m.open({ctx, actions: phoneActions, opener})).catch(() => { phoneModule = null; toast('The phone didn’t load. Try again?'); });
+}
+$$('[data-phone]').forEach(b => b.addEventListener('click', () => openPhone(b)));
 
 // ------------------------------------------------------------- Colophon
 const fpsEl = $('[data-fps]');

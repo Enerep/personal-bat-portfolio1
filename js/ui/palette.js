@@ -26,6 +26,7 @@ export function createPalette({chapters, actions}) {
     {group: 'Do', title: 'Copy my email', text: 'batcontact.help@gmail.com', icon: '@', c: 'var(--ember)', keys: 'contact mail hire', run: actions.copyEmail},
     {group: 'Do', title: 'Split the glass', text: 'Take the b. apart', icon: 'b.', c: 'var(--lilac)', keys: 'seed logo break', run: actions.split},
     {group: 'Do', title: 'Pause or resume motion', text: 'Freeze the world', icon: 'Ⅱ', c: 'var(--text)', keys: 'animation stop calm reduce', run: actions.motion},
+    {group: 'Play', title: 'Pick up my phone', text: 'A toy phone with a few working apps', icon: '▯', c: 'var(--lilac)', keys: 'iphone phone mobile apps camera messages photos', run: actions.phone},
     {group: 'Play', title: 'Catch the bat', text: '20 seconds. How many can you get?', icon: '🦇', c: 'var(--gold)', keys: 'game bat play fun', run: actions.catchBat},
     {group: 'Play', title: 'Release the colony', text: 'Or just type “bat” anywhere on the page', icon: '⁂', c: 'var(--prism)', keys: 'bats swarm easter egg secret', run: actions.swarm},
     {group: 'Play', title: 'Shoo the bat', text: 'Hide or bring back the little guy', icon: '⌁', c: 'var(--text-2)', keys: 'bat hide cursor', run: actions.shooBat},

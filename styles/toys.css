@@ -416,6 +416,23 @@
 .hobbies { list-style: none; margin: 34px 0 34px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .hobbies li { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); font-size: 15px; transition: transform .45s var(--spring), border-color .3s, background .3s; }
 .hobbies li:hover { transform: translateY(-3px) rotate(-1.5deg); border-color: color-mix(in srgb, var(--peach) 60%, transparent); background: color-mix(in srgb, var(--peach) 8%, transparent); }
+/* The phone you can pick up (js/phone/). A little phone that buzzes now and then. */
+.phone-callout { display: flex; align-items: center; gap: 16px; width: min(100%, 420px); margin: 0 0 30px; padding: 14px 18px 14px 14px; border: 1px solid var(--line-2); border-radius: 22px; background: linear-gradient(135deg, rgb(182 156 255 / .1), rgb(255 255 255 / .02)); color: var(--text); text-align: left; cursor: pointer; transition: border-color .3s, transform .4s var(--ease), background .3s; }
+.phone-callout:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--lilac) 60%, transparent); background: linear-gradient(135deg, rgb(182 156 255 / .16), rgb(255 255 255 / .03)); }
+.phone-callout-art { position: relative; flex: none; width: 40px; height: 78px; padding: 2.5px; border-radius: 10px; background: linear-gradient(120deg, #9a96a0, #403e46 30%, #85818b 55%, #2f2d35); box-shadow: 0 10px 24px -8px rgb(0 0 0 / .7); animation: pc-buzz 5s ease-in-out infinite; }
+.pc-screen { position: relative; display: grid; align-content: end; gap: 3px; height: 100%; padding: 4px; border-radius: 8px; background: radial-gradient(90% 60% at 20% 10%, #8b5cf6, transparent), radial-gradient(80% 60% at 90% 70%, #3b82f6, transparent), #0c0a1e; }
+.pc-island { position: absolute; top: 3px; left: 50%; width: 12px; height: 4px; translate: -50% 0; border-radius: 9px; background: #000; }
+.pc-note { display: block; height: 7px; border-radius: 3px; background: rgb(255 255 255 / .35); }
+.pc-note + .pc-note { margin-bottom: 9px; opacity: .6; }
+.pc-badge { position: absolute; top: -6px; right: -7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--lime); color: #15190a; font: 700 10px/1 var(--sans); font-style: normal; box-shadow: 0 0 0 3px var(--ink-1); }
+.phone-callout-text { display: grid; gap: 4px; flex: 1; }
+.phone-callout-text b { font-size: 17px; font-weight: 600; }
+.phone-callout-text small { font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.phone-callout-go { color: var(--lilac); font-size: 18px; transition: transform .3s var(--ease); }
+.phone-callout:hover .phone-callout-go { transform: translate(2px, -2px); }
+@keyframes pc-buzz { 0%, 84%, 100% { transform: none; } 86% { transform: rotate(-7deg); } 88% { transform: rotate(6deg); } 90% { transform: rotate(-5deg); } 92% { transform: rotate(4deg); } 94% { transform: none; } }
+.paused .phone-callout-art { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .phone-callout-art { animation: none; } }
 .hobby-glyph { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--peach) 16%, transparent); color: var(--peach); font-size: 15px; }
 .chess-panel { --accent: var(--peach); }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
